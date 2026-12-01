@@ -423,6 +423,14 @@
   },
   "page": null
  },
+ "Curated Healthy Energy Foods": {
+  "notices": 1,
+  "latest": "2026-11-25",
+  "chemicals": {
+   "Other": 1
+  },
+  "page": null
+ },
  "DIYA Beauty and Wellness": {
   "notices": 1,
   "latest": "2026-10-30",
@@ -1708,6 +1716,14 @@
   "latest": "2026-01-30",
   "chemicals": {
    "Lead": 2
+  },
+  "page": null
+ },
+ "Vital Amine": {
+  "notices": 1,
+  "latest": "2026-11-23",
+  "chemicals": {
+   "Lead": 1
   },
   "page": null
  },

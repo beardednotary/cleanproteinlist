@@ -7100,11 +7100,79 @@
    "source": "REBBL Churro 32g Protein Shake",
    "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05401",
    "violators": "REBBL, Inc.; Sprouts Farmers Market, LLC"
+  },
+  "2026-05459": {
+   "ag": "2026-05459",
+   "chemicals": [
+    "Lead and lead compounds"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-11-23",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "CalSafe Research Center, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05459.pdf",
+   "settlements": 0,
+   "source": "Ora Organic, Longevity League (Plant Protein for Lifelong Strength), UPC#850028725658",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05459",
+   "violators": "Vital Amine Inc."
+  },
+  "2026-05496": {
+   "ag": "2026-05496",
+   "chemicals": [
+    "Ochratoxin A"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-11-25",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Health Advocates, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05496.pdf",
+   "settlements": 0,
+   "source": "Quantum Energy Square Caffine x Protein Caramel Almond Sea Salt",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05496",
+   "violators": "Grocery Outlet Inc.; Curated Healthy Energy Foods, Inc."
+  },
+  "2026-05497": {
+   "ag": "2026-05497",
+   "chemicals": [
+    "Ochratoxin A"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-11-25",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Health Advocates, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05497.pdf",
+   "settlements": 0,
+   "source": "Trader Joe's Chewy Chocolate & Peanut Butter Protein Bars",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05497",
+   "violators": "Trader Joe's Company"
+  },
+  "2026-05498": {
+   "ag": "2026-05498",
+   "chemicals": [
+    "Ochratoxin A"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-11-25",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Health Advocates, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05498.pdf",
+   "settlements": 0,
+   "source": "Kate's Real Food Peanut Butter Brownie Protein Bar",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05498",
+   "violators": "Tram Bar, LLC dba Kate's Real Food; Sprouts Farmers Market, Inc."
   }
  },
  "source": "California Attorney General, Prop 65 60-Day Notice Search",
  "terms": [
   "protein"
  ],
- "updated": "2026-11-24T01:41:55+00:00"
+ "updated": "2026-12-01T04:44:09+00:00"
 }
