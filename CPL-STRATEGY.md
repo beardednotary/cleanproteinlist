@@ -85,6 +85,17 @@ Clean Sixteen listings "Purity Award"; NOW Sports / MyProtein pages rely on Labd
 be found; MuscleTech pages disagree on calories/protein; Amazon `B099HXNRKK` labelled both Super
 Mass Gainer and ISO100; sitewide `images/logo.png` in Organization schema doesn't exist.
 
+**GSC index snapshot 12-13 (`gsc_reports/index-2026-12-13.csv`, run after the push; every last-crawl
+date predates today's edits, so this is the baseline, not a result):** 65 indexed / 28 discovered /
+9 crawled-not / 9 unknown of 111. **Newly indexed since 11-13:** `lead-poisoning-…` (the rewrite
+model worked), `owyn-pro-elite-…` (after the 11-18 fix), `costco-orgain-…` (this run's merge
+target), and `isopure`, `ryse`, `jocko` — three of the 11-18 "keep" pages, supporting that call.
+**Dropped out since 11-13:** `garden-of-life-…`, `safest-mass-gainer-…`, `transparent-labs-…` (all
+three rewritten today). Prop 65 brand pages: 2 of 26 indexed (Orgain, Premier) after 5.5 weeks; 19
+discovered, 5 unknown → recheck ~2027-01-10 now that the hub links them statically; if still out,
+apply the 11-18 plan (raise `MIN_BRAND_NOTICES` / noindex single-notice brands).
+`cpl-gsc-index.py` now retries dropped connections (the first run died at URL 43 and saved nothing).
+
 **New standing rule candidate:** after any merge, grep for canonicals pointing at stubs — a stub's
 canonical plus a live page canonicalizing to the stub makes a loop Google won't index.
 

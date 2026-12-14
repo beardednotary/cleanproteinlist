@@ -191,8 +191,19 @@ def api(url, token, payload=None):
         url, data=data, method="POST" if data else "GET",
         headers={"Authorization": f"Bearer {token}",
                  "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    # Google occasionally drops a connection mid-run; retry transient network
+    # errors (not HTTP errors, which carry a real answer like 429/403).
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            if attempt == 3:
+                raise
+            print(f"       network error ({e}); retrying in {5 * (attempt + 1)}s")
+            time.sleep(5 * (attempt + 1))
 
 
 def find_property(token):
@@ -306,6 +317,8 @@ def main():
             if e.code == 429:
                 print("\n  Quota hit -- stopping. Try again later.")
                 break
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            print(f"  [{i}/{len(good)}] network error, skipped  {u}  ({e})")
         time.sleep(0.2)  # stay well under 600/min
 
     if rows:
