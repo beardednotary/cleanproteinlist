@@ -455,6 +455,13 @@ def build_index(notices: list[dict], brand_pages: dict, updated_h: str, updated_
         f"{settled} have reached a settlement. Search the full list below by brand or product."
     )
     top = "\n".join(top_rows)
+    # Static links to every brand page. The top-25 table and the JS search table
+    # miss low-count brands with articles (Optimum Nutrition, Quest...), and
+    # crawlers don't follow links the JS builds.
+    page_links = " &middot; ".join(
+        f'<a href="brands/{brand_pages[b]}">{esc(b)}</a> ({brands[b]})'
+        for b in sorted(brand_pages, key=str.lower)
+    )
     chem_opts = "".join(f'<option>{esc(k)}</option>' for k, _ in chems.most_common())
     cat_opts = "".join(f'<option>{esc(k)}</option>' for k, _ in cats.most_common())
     body = f"""
@@ -484,6 +491,10 @@ def build_index(notices: list[dict], brand_pages: dict, updated_h: str, updated_
 {top}
     </tbody>
   </table></div>
+
+  <h2>Brand pages</h2>
+  <p class="p65-small">Every brand with its own notice page (number of notices in brackets):</p>
+  <p>{page_links}</p>
 
   <h2>Search every notice</h2>
   <div class="p65-filters">

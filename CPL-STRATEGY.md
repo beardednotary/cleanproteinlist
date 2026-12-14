@@ -6,6 +6,90 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-13 — Indexing checklist (Opus desktop CSV) run under Rule 11; Bing-safe merges; sitewide fact fixes
+
+**Input:** an Opus desktop chat's 40-row "CPL indexing cleanup checklist" CSV, built from GSC
+only. Checked against the repo, the 11-13 GSC inspection snapshot and the 11-19 Bing
+PageTrafficReport before acting. `git fetch`: 3 Prop 65 tracker commits fast-forwarded first.
+`cpl-gsc-index.py` produced no new snapshot (token likely expired), so status data is 11-13.
+
+**Owner decision: "Bing-safe merges only" ("I don't want to mess with Bing").** Kept as-is per
+Rule 11: `nsf-certified-creatine-athletes-guide` (Bing #7), `consumer-reports-new-…-january-2026`,
+`momentous-creatine…`, and the 11-18 brand Q&A keeps (Ryse, Ghost, Boost, NOW, Isopure, Jocko,
+chocolate, Kirkland, EBT, Ascent). **Do not re-propose these from GSC-only lists.**
+
+**Checklist rows that were wrong or stale:** `/index.html` links, Body Fortress vs ON, Vega vs
+Orgain, Costco vs Sam's and new-year were already done; Amazon Orgain, RTD guide, Transparent Labs,
+Garden of Life, brand-finder and brand-database were *indexed* on 11-13 (sheet said not). OWYN's
+leftover "ONLY safe" line was inside a commented-out placeholder VideoObject (deleted anyway).
+"301" isn't possible on GitHub Pages — meta-refresh + canonical stubs, as before.
+
+**Merged (stub + canonical, links repointed, removed from sitemap; 0 Google clicks each in 8 wks):**
+- `amazon-orgain-…` → `costco-orgain-…#amazon-lawsuit` (Cada v. Amazon, W.D. Wash. 2:26-cv-02704,
+  verified against the complaint PDF). Costco kept as target: 822 Bing impr vs 3.
+- `rtd-protein-shakes-safety-guide-2025` → `heavy-metals-protein-shakes-…#rtd-daily-drinkers`
+  (guide was mostly wrong: "8 RTDs" → 6, Ensure "not tested" → 132%, Premier RTD CLP claim, etc.).
+- `thorne-creatine-nsf-certified-safety-2026` → `thorne-creatine-vs-bulksupplements…#nsf-certified-for-sport`
+  (NSF listing 1495542 verified; "every lot tested for heavy metals" → NSF says annual).
+- `brand-finder.html` → `brand-database.html` (same dataset, no H1, 0 Bing).
+
+**Improved (byline Ray Rothwell, sources, dateModified 2026-12-13):**
+- `beyond-lead-…`: **canonical pointed at the `beyond-lead-heavy-metals-protein-powders` stub, whose
+  canonical pointed back — a loop; likely the crawled-not-indexed cause.** Now self-canonical.
+  Rewritten on CR's Oct 2025 methodology/results PDF (per-metal µg for all 23 products).
+- `dcd-…`: **"DCD converts to cyanide in your stomach" has no source** (HK CFS: "low toxicity";
+  NIHS NOEL 1,000 mg/kg/day). "40%+ of generic creatine" → Moret 2011 (~15%). H1 changed.
+- `garden-of-life-lawsuit-…`: **DeHerrera v. Garden of Life (5:25-cv-03118, C.D. Cal.) dismissed with
+  prejudice 2026-05-26, judgment 06-02** (PACER Monitor). Filed Nov 19 2025, not Dec 16. Title/H1 updated.
+- `transparent-labs-…`: CR tested the Mass Gainer (87%), not the isolate; TL **is** NSF Certified
+  for Sport (listing 1756598) and CLP-tested (not in the 16) — page said neither.
+- `safest-mass-gainer-…`: hub links to every gainer page; "all 28" → 23 (Rule 2).
+- `ensure-…`: whole page said CR never tested Ensure; CR tested Ensure Plant-Based (Choc) 132%.
+
+**Sitewide DCD/DHT claims fixed** (sentence-level; no title/H1/meta changes on the top page or the
+NSF guide): `best-clean-creatine-…`, `creapure-creatine-brands-complete-list`, `creapure-vs-regular-…`,
+`nsf-certified-creatine-athletes-guide`, blog.html card, stats.html (4 quotable "stats" incl.
+"40%+" and "HCN" → Moret 2011 / CFS / NIHS with citations). "EFSA 3 mg/kg DHT" and "110 mg/kg /
+35×" untraceable → removed. "99.99%" → AlzChem's "at least 99.9%", attributed. **Muscle Feast, MTS,
+Xendurance are not on creapure.com/en/buy-here (checked 12-13); Momentous no longer uses Creapure.**
+Not yet fixed: ~50 unsourced "Creapure verified" cards and "110+ verified" on the Creapure list;
+Momentous-as-Creapure lines on the top page; NSF "270+" → 290; NSF guide's Correction box (Rule 3);
+stats.html stats sourced only to "Clean Protein List"; two broken stats.html copy buttons (`\"` in onclick).
+
+**Data file fix — `includes/brands-data.js`:** OWYN lead "Non-detect" (it's 88%); Huel, BSN, Ensure
+marked untested (all CR-tested); Ritual "passed" (107%); "% over" figures; Dymatize ISO100 rated on
+CR (never tested; it's CLP Clean Sixteen Gourmet Vanilla); Premier and Ensure split powder/RTD.
+Mapping now: CR guidance tier → rating; CLP Clean Sixteen → safe/Non-detect with flavor named.
+`node scripts/brand_db_prerender.js` writes the rows into brand-database.html's HTML (run it after
+every data edit). **OWYN is not NSF Certified for Sport** (not in NSF's directory; not on OWYN's
+site) — removed where found. Dymatize Super Mass Gainer NSF also unverified.
+
+**Links:** Prop 65 hub now has a static "Brand pages" list (generator change; ON/Quest/Muscle
+Milk etc. were JS-only). Truvani ← list + both CR posts; cheap ← list + Body Fortress; EBT ←
+Costco + cheap; Ozempic ← list. tools.html got a canonical. Sitewide canonical audit: no other loops.
+
+**Owner actions:** re-auth and run `py cpl-gsc-index.py --sitemap` (Prop 65 brand recheck was due
+~12-05); Request Indexing for beyond-lead, DCD, how-to-test, Truvani, Ozempic, cheap, EBT, Costco
+Orgain, brand-database; resubmit sitemap in GSC and Bing; IndexNow for the changed URLs.
+
+**Open decision:** Rule 7 says CR published raw µg for only a few products — CR's methodology PDF
+gives per-metal µg for all 23 Oct 2025 products (its lead µg differ slightly from cpl-data's %,
+e.g. Naked 7.70 µg vs 1,572%). Record the PDF in cpl-data.json / amend Rule 7, or strip µg from
+beyond-lead's table.
+
+**Backlog surfaced (not touched):** `lead-in-protein-powder-list` "All 28 Products" heading (Rule 2),
+"9 of 11 plant proteins", "verified-safe" copy; Thorne comparison "We surveyed lifters" quotes look
+invented, plus unsourced "Mayo Clinic / Olympic teams" and "NCAA requires NSF"; `jocko-…` "265% over
+safe limit" and RTD figure applied to a powder; `dymatize-iso-100-…` and the shakes report call CLP
+Clean Sixteen listings "Purity Award"; NOW Sports / MyProtein pages rely on Labdoor COAs that can't
+be found; MuscleTech pages disagree on calories/protein; Amazon `B099HXNRKK` labelled both Super
+Mass Gainer and ISO100; sitewide `images/logo.png` in Organization schema doesn't exist.
+
+**New standing rule candidate:** after any merge, grep for canonicals pointing at stubs — a stub's
+canonical plus a live page canonicalizing to the stub makes a loop Google won't index.
+
+---
+
 ## 2026-11-18 (c) — Amazon link audit: dead short links, Momentous NOT discontinued, Thorne relink, Black Friday
 
 From the owner's Amazon Linked Product report (Aug 21 – Nov 18) audit.
