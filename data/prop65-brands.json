@@ -1052,6 +1052,14 @@
   },
   "page": null
  },
+ "Natural Fuel": {
+  "notices": 1,
+  "latest": "2026-12-08",
+  "chemicals": {
+   "Lead": 1
+  },
+  "page": null
+ },
  "Natural Organics": {
   "notices": 1,
   "latest": "2026-05-11",
@@ -1168,10 +1176,10 @@
   "page": null
  },
  "OP2 Labs": {
-  "notices": 1,
-  "latest": "2026-01-23",
+  "notices": 2,
+  "latest": "2026-12-04",
   "chemicals": {
-   "Lead": 1
+   "Lead": 2
   },
   "page": null
  },

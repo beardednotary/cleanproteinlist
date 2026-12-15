@@ -7321,11 +7321,149 @@
    "source": "PROTEIN POWDER",
    "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05610",
    "violators": "Bulletproof 360, Inc.; Amazon.com Services LLC"
+  },
+  "2026-05616": {
+   "ag": "2026-05616",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-04",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05616.pdf",
+   "settlements": 0,
+   "source": "Protein Powder",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05616",
+   "violators": "OP2 Labs, LLC; Amazon.com Services LLC"
+  },
+  "2026-05627": {
+   "ag": "2026-05627",
+   "chemicals": [
+    "Ochratoxin A"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-04",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Health Advocates, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05627.pdf",
+   "settlements": 0,
+   "source": "Rx Protein Energy Bites Dark Chocolate Peanut Butter",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05627",
+   "violators": "Kellogg Sales Company dba Insurgent Brands LLC; The Vons Companies, Inc.; Kellanova USA LLC"
+  },
+  "2026-05652": {
+   "ag": "2026-05652",
+   "chemicals": [
+    "Lead and lead compounds"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-04",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Research Center, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05652.pdf",
+   "settlements": 0,
+   "source": "Biena Chickpea Snacks Everything Bagel Blend Flavored, Biena Chickpea Snacks Sea Salt, Biena Chickpea Snacks Honey Barbeque Flavored, Biena Crispy Roasted Edamame High Protein Supersnack Chili Lime, Biena Crispy Roasted Edamame High Protein Supersnack Himalayan Pink Salt, Biena Crispy Roasted Edamame High Protein Supersnack Ranch",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05652",
+   "violators": "Biena, LLC"
+  },
+  "2026-05655": {
+   "ag": "2026-05655",
+   "chemicals": [
+    "Cadmium",
+    "Lead and lead compounds",
+    "Mercury and mercury compounds"
+   ],
+   "comments": "Amends 2026-05100",
+   "complaints": 0,
+   "date": "2026-12-04",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Research Center, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05655.pdf",
+   "settlements": 0,
+   "source": "Lenny & Larry's The Complete Cookie Soft-Baked Strawberry Shortcake Naturally Flavored, Lenny & Larry's The Complete Cookie Soft-Baked Pumpkin Spice, Lenny & Larry's The Complete Cookie Soft-Baked Apple Pie, Lenny & Larry's Protein Candy Bar Choco Haze Naturally Flavored Chocolatey Coating, Gooey Caramel, Soft Hazelnut Nougat, Crispies, Lenny & Larry's Protein Candy Bar Peanut Caramel Naturally Flavored Chocolatey Coating, Gooey Caramel, Soft Peanut Nougat, Crispies, Lenny & Larry's Cookie-Fied Big Bar Cookies & Creme, Lenny & Larry's The Complete Cookie Soft-Baked Choc-o-Mint Naturally Flavored",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05655",
+   "violators": "Lenny & Larry\u2019s, LLC"
+  },
+  "2026-05695": {
+   "ag": "2026-05695",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-08",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "The Living Gallery, LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05695.pdf",
+   "settlements": 0,
+   "source": "NFS Plant Protein dietary supplement, including but not limited to Tahitian Vanilla, 8-50666-00726-0",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05695",
+   "violators": "Natural Fuel, LLC; Avanti Nutritional Laboratories LLC"
+  },
+  "2026-05704": {
+   "ag": "2026-05704",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-09",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Clean Product Advocates, LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05704.pdf",
+   "settlements": 0,
+   "source": "Lovebird Protein Cinnamon Cereal",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05704",
+   "violators": "Lovebird Foods, LLC"
+  },
+  "2026-05720": {
+   "ag": "2026-05720",
+   "chemicals": [
+    "Ochratoxin A"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-11",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Environmental Health Advocates, Inc.",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05720.pdf",
+   "settlements": 0,
+   "source": "Catalina Crunch Protein Snack Mix Spicy Kick",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05720",
+   "violators": "Catalina Snacks Inc. dba Catalina Crunch; Target Corporation"
+  },
+  "2026-05740": {
+   "ag": "2026-05740",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-11",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05740.pdf",
+   "settlements": 0,
+   "source": "PROTEIN BARS",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05740",
+   "violators": "Middle Eastern Goods LLC; White Plains Apothecary Corp.; Amazon.com Services LLC"
   }
  },
  "source": "California Attorney General, Prop 65 60-Day Notice Search",
  "terms": [
   "protein"
  ],
- "updated": "2026-12-08T03:33:19+00:00"
+ "updated": "2026-12-15T11:29:19+00:00"
 }
