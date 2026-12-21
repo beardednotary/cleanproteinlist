@@ -7459,11 +7459,130 @@
    "source": "PROTEIN BARS",
    "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05740",
    "violators": "Middle Eastern Goods LLC; White Plains Apothecary Corp.; Amazon.com Services LLC"
+  },
+  "2026-05802": {
+   "ag": "2026-05802",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-14",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05802.pdf",
+   "settlements": 0,
+   "source": "PROTEIN BARS",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05802",
+   "violators": "Healthsmart Foods, Inc.; Amazon.com Services LLC"
+  },
+  "2026-05809": {
+   "ag": "2026-05809",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-14",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Clean Product Advocates, LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05809.pdf",
+   "settlements": 0,
+   "source": "Trubar Get In My Belly, PB & Jelly Protein Bar",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05809",
+   "violators": "Tru Brands, Inc.; Sprouts Farmers Market, Inc."
+  },
+  "2026-05810": {
+   "ag": "2026-05810",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-15",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05810.pdf",
+   "settlements": 0,
+   "source": "PROTEIN WAFER BARS",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05810",
+   "violators": "Diet Direct, Inc.; Amazon.com Services LLC"
+  },
+  "2026-05813": {
+   "ag": "2026-05813",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-15",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05813.pdf",
+   "settlements": 0,
+   "source": "PROTEIN BARS",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05813",
+   "violators": "Doema, Inc.; Amazon.com Services LLC"
+  },
+  "2026-05822": {
+   "ag": "2026-05822",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-15",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Ema Bell",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05822.pdf",
+   "settlements": 0,
+   "source": "Ramen Bae Teriyaki Chicken Protein Ramen, UPC# 850069182267",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05822",
+   "violators": "Ramen Bae, Inc.; Target Corporation; Target Brands, Inc.; Target Stores, Inc."
+  },
+  "2026-05870": {
+   "ag": "2026-05870",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-17",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Center for Consumer Safety, LLC",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05870.pdf",
+   "settlements": 0,
+   "source": "PROTEIN BARS",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05870",
+   "violators": "Raw Rev Inc.; Amazon.com Services LLC"
+  },
+  "2026-05871": {
+   "ag": "2026-05871",
+   "chemicals": [
+    "Lead"
+   ],
+   "comments": "",
+   "complaints": 0,
+   "date": "2026-12-17",
+   "flags": [],
+   "judgments": 0,
+   "noticing_party": "Gabriel Espinoza",
+   "pdf": "https://oag.ca.gov/system/files/prop65/notices/2026-05871.pdf",
+   "settlements": 0,
+   "source": "Sprout Living Epic Protein Plant + Superfoods Vanilla Lucuma, UPC# 852457007176",
+   "url": "https://oag.ca.gov/prop65/60-Day-Notice-2026-05871",
+   "violators": "Luchi LLC; Lassens Natural Foods & Vitamins, LLC"
   }
  },
  "source": "California Attorney General, Prop 65 60-Day Notice Search",
  "terms": [
   "protein"
  ],
- "updated": "2026-12-15T11:29:19+00:00"
+ "updated": "2026-12-21T22:06:14+00:00"
 }
