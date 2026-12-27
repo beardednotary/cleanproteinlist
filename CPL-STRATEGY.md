@@ -6,6 +6,46 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-27 — Unsourced medical claims and prices that disagreed (batch 6)
+
+Twenty-eight articles, plus `brands-data.js` and `brand-database.html`. No titles or URLs changed. One FAQ
+heading changed ("Is MuscleTech worth $5 to $6 per serving?") because it had the old price in it.
+
+**Medical claims**
+- `boost-…`: "Doubled Risk", "faster progression to kidney failure", the cinnamon tip, "prescribed by doctors" and the
+  notes telling clinicians what to document are gone. No American Diabetes Association page called "Lead Exposure and
+  Diabetes Complications" was found; removed. Lead and diabetes now rests on NIDDK, ATSDR, NIOSH and Tsaih 2004 (448 men,
+  only about 6% with diabetes, so call it a clue, not proof).
+- `best-protein-ozempic-glp1-…`: "1.0-1.2g/kg goal weight" and "25-40% from muscle" replaced with the 2025 joint GLP-1
+  advisory (1.2-1.6 g/kg proposed during active weight loss; or 80-120 g a day; STEP 1: 38% of loss was lean mass).
+  Removed "60-70% slower", the stomach acid claim, "pre-digested is easier" and "$900-1500 a month".
+- `lead-in-protein-powder-list`: symptom list now follows ATSDR and says many people have none.
+- `safe-protein-powder-pregnancy-…`: 60-70/70-80/80-100 g replaced with 46 g (first trimester) and 71 g (second and
+  third). No source for a twins figure; removed.
+- Creatine: "completely safe" is out. ISSN 2017, Antonio 2021, Smith-Ryan 2021 and Lak 2025 are linked. The 2009 DHT
+  study had 16 finishers, not 20.
+
+**Prices: use these figures everywhere** (checked December 2026)
+
+| Product | Price a serving | Where it came from |
+|---|---|---|
+| OWYN Pro Elite | $2.33 | Target, $27.99 for 12 (read live) |
+| Dymatize Super Mass Gainer | $6-7.50 | Vitamin Shoppe, $59.99 for 8 (read live); 12 lb $96.99 for 16 (search result) |
+| RYSE Loaded Protein | $1.85-2.05 | Target $49.99 and Vitamin Shoppe $54.99 for 27 (read live) |
+| BSN Syntha-6 5 lb | $1.50 | $1.33 Walmart to $1.61 iHerb (search results) |
+| MuscleTech 100% Mass Gainer | $5-6 | $35.92 to $42.99 for 7 (search results) |
+| Transparent Labs Mass Gainer | $5.33 | Vitamin Shoppe, $79.99 for 15 (search result) |
+| ON Serious Mass | $5.60-7.50 | Walmart $89.99, Vitamin Shoppe $119.99 for 16 (search results) |
+| MuscleMeds Carnivor Mass | about $4 | $50.78 to $59.99 for 14 (search results) |
+
+A mass gainer serving is 6 or so scoops. The old $0.85 to $3 figures look like a price per scoop or a guess.
+
+**Needs a pass:** ON Gold Standard is $0.75 on about 33 pages but $1.55 to $1.69 at GNC and Vitamin Shoppe. Body Fortress
+($0.67, 26 pages) and ISO100 ($1.09 to $1.50) weren't rechecked. "Best value" lines depend on all three. The
+"Health Cost Avoidance" list on the OWYN page has no source.
+
+---
+
 ## 2026-12-26 — Out-of-date statements, product mix-ups and two labels (batch 3 of 3)
 
 Fourteen articles, plus `brand-database.html`, `tools.html` and one homepage line. Same rules as
