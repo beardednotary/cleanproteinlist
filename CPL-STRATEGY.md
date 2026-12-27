@@ -6,6 +6,49 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-26 — Momentous whey: CR's result is for a discontinued version; Amazon buttons removed
+
+**This replaces the 2026-11-18 (c) rule "do not re-propose dropping Momentous WPI as discontinued".**
+Owner approved it on 2026-12-26. Both facts are true, which is how the log went back and forth:
+
+- A "Whey Protein Isolate" is still sold (Amazon B0F144K892, $69.99 / 25 servings).
+- The version CR tested is not. CR's October 2025 PDF puts the same footnote on the whey and the plant
+  powder: Momentous told CR both "have been discontinued". Momentous says it overhauled both in 2024
+  (response to CR, Oct 16, 2025; upgraded whey announced Oct 21, 2024). CR hasn't tested the new one.
+
+**Rules now**
+- Label the 30% / 0.15 µg / #3 result "(discontinued version)" wherever it appears. Don't use it to
+  recommend the whey sold now, and don't put a buy button next to it.
+- The quiz still shows the result to people who use Momentous, with a note, but never recommends it
+  (`discontinued: true` in `results.html`).
+- `brands-data.js` has two whey rows: discontinued (CR result) and current (untested). 69 products now.
+- Put the link back only if CR or Clean Label Project publishes a result for the current version.
+
+**Current version, company data only** (read 2026-12-26 at livemomentous.com/pages/coa-page): of 24
+chocolate lots made in 2026, 23 had under 0.5 µg of lead per scoop (most 0.28–0.41). Lot 0014A6 had
+0.936. Five vanilla lots read: all <0.25. Light Labs' page for Momentous shows chocolate at 0.94 (that
+same lot), Fudge and Mint 0.5, Spiced Chai 0.3, the rest below detection. Don't quote the 0.94 alone.
+
+**Drug-tested athletes:** ON Gold Standard 100% Whey is now the pick. NSF's directory lists Double Rich
+Chocolate (id 1256427) and Vanilla Ice Cream (id 1484223), and CR tested the chocolate (56%). The top 10
+page said it wasn't NSF certified, which was wrong.
+
+**Also fixed:** `momentous-protein-safety-analysis` rewritten (it said CR never tested the plant protein,
+that the plant protein isn't NSF certified, and "keep using it confidently"); CR's plant figure is 2.33 µg,
+not 2.38; top 10 page #4 is now Clean Simple Eats (that page requires a published result); GLP-1 page
+listed Momentous at "0.64" with no source.
+
+**Not changed here:** the SB 1033 page's Momentous table row and JSON-LD (batch 3 has them). Same GLP-1
+table still has unsourced figures for Ascent (0.66), Orgain (1.96) and Garden of Life.
+- `safe-protein-powder-pregnancy-2025` still says "only 3 protein powders verified safe for pregnancy". CR
+  and CLP don't rate powders for pregnancy. The teen page made the same kind of claim ("only 7"); its
+  counts are fixed here, but other "verified safe" wording on it isn't.
+- Table headers are in capitals, which turns "µg" into something that reads as "MG". Fixed on the
+  Momentous page only (wrap the unit in `text-transform: none`). Same problem on `beyond-lead-…`,
+  `consumer-reports-new-…`, `how-to-test-…`, `jocko-…`, `orgain-organic-…` and `quest-protein-shake-…`.
+
+---
+
 ## 2026-12-26 (b) — Homepage hook replaced with a brand search; brand database completed
 
 - **Homepage hero** (owner picked the hook): "Has your protein powder been tested for lead?" with a
