@@ -1957,6 +1957,61 @@ section h2::after {
   font-weight: 300;
 }
 
+/* Brand search (homepage hero and tool card) */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.brand-search { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.brand-search input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.brand-search input:focus-visible { outline: 3px solid var(--green-lt); outline-offset: 1px; }
+
+.brand-search button {
+  flex: 0 0 auto;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--green);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.brand-search button:hover { background: #235a41; }
+.brand-search button:focus-visible { outline: 3px solid var(--green-lt); outline-offset: 2px; }
+
+.brand-search-hero { max-width: 620px; margin: 0 auto; }
+.brand-search-hero input  { padding: 16px 18px; font-size: 18px; }
+.brand-search-hero button { padding: 16px 28px; font-size: 17px; font-weight: 700; background: var(--accent); }
+.brand-search-hero button:hover { background: #c96a24; }
+
+.tool-card .brand-search button { flex: 1 1 100%; }
+.tool-card .brand-browse { display: inline-block; margin-top: 14px; font-size: 14px; }
+
+@media (max-width: 520px) {
+  .brand-search button { flex: 1 1 100%; }
+}
+
 /* Tools section */
 .tools-section {
   background: var(--bg);
