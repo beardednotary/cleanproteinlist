@@ -209,6 +209,44 @@ the partner page and still has "110+"; "134+ brands" and "21 verified-safe" on o
 
 ---
 
+## 2026-12-26 — Wrong figures left on other pages (batch 4)
+
+What was still wrong after batches 1 to 3, plus the notes that caused some of it. Same rules as
+before. URLs and section IDs are unchanged. Three H1s and one title changed because they were false.
+
+- **Micrograms: CR publishes them for every product, in its results PDFs.** The README in
+  `cpl-data.json` and Rule 7 said it didn't, so people worked figures out from the percentage. All 28
+  products now have CR's own figure there. Garden of Life Sport is **2.76 µg**, not 2.82.
+- Six Garden of Life pages (`lead-free-…-ranked`, `heavy-metals-…-report`, `best-protein-ozempic-…`,
+  `owyn-vs-vega-…`, `naked-nutrition-…`, `muscletech-…-ranking-analysis`): CR's figures and serving
+  limits, products named by flavor. Removed the "$1.8M settlement" (no source; DeHerrera v. Garden of
+  Life was dismissed with prejudice May 26, 2026), "average lead by type", symptom timelines and a
+  fake CR review schema. "14 of 15 plant proteins" is 9 of 10.
+- `tools.html`: the calculators used 0.15 µg for ON Gold Standard (CR: 0.27) and 0.1 for Dymatize Super
+  Mass Gainer (0.12). "Failed brand" and "over the California Prop 65" wording removed.
+- `now-sports-…`: the Labdoor certificate **is** public, hosted by Forbes Health (lot 336100, late
+  2024). One lot, judged against USP's 5 µg a day. Page no longer says "Verified Safe" or "no
+  measurable lead at all". `legion-…`: tested Aug-Sep 2025, released March 6, 2026; the page had the
+  release date as the test date.
+- `creapure-…-complete-list`: "110+ verified" had no source. The page has 118 brands and **37 are on
+  Creapure's partner page** (all 118 checked December 26; it lists 217 products). Each card now says which. Muscle
+  Feast is on it. Optimum Nutrition, NOW Sports, Jarrow, BodyTech and Maximuscle aren't.
+- `levels-…`: a Purity Award with no published figure isn't a lead result. "Cleared" is now "no
+  published lead result". CLP's certificate for Levels is linked.
+- `muscletech-mass-gainer-safety`: the label is 1,330 calories and 44 g of protein as powder (1,500 and
+  60 g with skim milk), not 1,400 and 80 g. ON Serious Mass had 0.61 µg of lead as well as the arsenic
+  result. Naked's vegan gainer costs about $5 to $6 a serving, not $2.50.
+- "134+ brands" and "21 verified-safe brands" removed from every page, including the homepage card.
+  The sourced count is **25 products with a low published result**: 11 in CR's daily tier plus 16 on
+  the Clean Sixteen, less 2 on both.
+
+**Not done, needs a pass:** the old "130+ proteins tested, Clean 16 certification" methodology box on
+about 20 pages; "Clean 16 certified" wording on the Isopure page; "verified-safe" wording on the teen,
+pregnancy and weight-loss pages; Naked's $2.50 price on the Body Fortress, OWYN Pro Elite and
+best-cheap pages.
+
+---
+
 ## 2026-12-13 — Indexing checklist (Opus desktop CSV) run under Rule 11; Bing-safe merges; sitewide fact fixes
 
 **Input:** an Opus desktop chat's 40-row "CPL indexing cleanup checklist" CSV, built from GSC

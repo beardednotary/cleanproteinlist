@@ -38,15 +38,15 @@ they're the ones that get silently violated one sentence at a time):
 - CR reports **"% of CR's level of concern"** (baseline 0.5 µg/day), not
   "% over the Prop 65 limit" and not a Prop 65 judgment at all — CR says
   explicitly no Prop 65 judgment can be made from its findings.
-- CR published a raw µg figure in article text for exactly two products:
-  Naked Nutrition (7.7 µg) and Huel Black Edition (6.3 µg). Every other µg
-  figure on the site is back-calculated from a percentage and should be
-  labeled as derived, or dropped in favor of the percentage.
+- CR publishes lead in µg per serving for **every** product, in its results
+  PDFs (linked under `sources` in `cpl-data.json`). Use the PDF figure. Never
+  work a µg figure out from the percentage: Garden of Life Sport is 2.76 µg,
+  not the 2.82 you get from 564%.
 - **Only one product** — MuscleTech 100% Mass Gainer — was reported as "lead
   not detected." No other product gets "below detection," "non-detect," or
   "infinitely safer" language.
 - Optimum Nutrition Serious Mass's 202% figure is **inorganic arsenic**, not
-  lead. CR published no lead percentage for it. It is the one product where
+  lead. Its lead was 0.61 µg per serving. It is the one product where
   a different metal was the bigger risk.
 - Premier Protein's **RTD shakes have never been tested** by CR, in either
   round. Only the powder was tested (Jan 2026, 77% / 0.38 µg). A rank or
@@ -200,9 +200,10 @@ After shipping approved items:
    single malformed edit silently drops the entire schema block from
    Google/Bing's view — `cpl-audit.py --only schema` or the block-parse
    one-liner, every time.
-7. **Never assert a µg figure CR didn't publish.** Use the percentage unless
-   the product is one of the few (Naked, Huel in Oct 2025; all 5 in Jan
-   2026) where CR's own article text gives a raw µg number.
+7. **Never assert a µg figure CR didn't publish.** CR's results PDFs give
+   lead in µg per serving for all 28 products, and `cpl-data.json` holds
+   those figures. Copy them from there. Never calculate one from the
+   percentage.
 8. **`cpl-repair.py`'s rule 5 (Dymatize ISO 100 → Super Mass Gainer) is
    stale — do not `--apply` it.** Added 2026-08-10. Its regex
    (`Dymatize\s+ISO-?\s?100`) matches the literal product name with no
