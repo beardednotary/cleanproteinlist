@@ -22,15 +22,15 @@
   // Verified-safe destinations, by product line.
   var SAFE = {
     wheyPowder:  { url: '/blog/dymatize-iso-100-safety-analysis.html',
-                   msg: 'Dymatize ISO 100 (Consumer Reports #2, verified safe whey powder)' },
+                   msg: 'our Dymatize ISO 100 analysis' },
     plantPowder: { url: '/blog/truvani-protein-lead-testing-results-2026.html',
-                   msg: 'Truvani (the verified-safe plant protein powder)' },
+                   msg: 'Truvani, the plant-based powder with the lowest Consumer Reports lead result' },
     rtd:         { url: '/blog/owyn-pro-elite-protein-powder-safety-only-safe-plant-protein-2025.html',
-                   msg: 'OWYN Pro Elite (the verified-safe plant-based RTD)' },
+                   msg: 'OWYN Pro Elite, the plant-based shake Consumer Reports cleared for 1 a day' },
     rtdGuide:    { url: '/blog/heavy-metals-protein-shakes-brands-2025-report.html#rtd-vs-powder',
                    msg: 'how RTD shakes tested in our shakes report' },
     rankings:    { url: '/blog/lead-free-protein-brands-ranked-2025.html',
-                   msg: 'the Verified-Safe Brand Rankings' },
+                   msg: 'our ranking of tested brands' },
     database:    { url: '/brand-database.html',
                    msg: 'the searchable Brand Safety Database' }
   };
