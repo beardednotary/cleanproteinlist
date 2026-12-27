@@ -240,10 +240,54 @@ before. URLs and section IDs are unchanged. Three H1s and one title changed beca
   The sourced count is **25 products with a low published result**: 11 in CR's daily tier plus 16 on
   the Clean Sixteen, less 2 on both.
 
-**Not done, needs a pass:** the old "130+ proteins tested, Clean 16 certification" methodology box on
-about 20 pages; "Clean 16 certified" wording on the Isopure page; "verified-safe" wording on the teen,
-pregnancy and weight-loss pages; Naked's $2.50 price on the Body Fortress, OWYN Pro Elite and
-best-cheap pages.
+**Not done here:** the old methodology box, "verified safe" wording and Naked's $2.50 price on other
+pages. Fixed in batch 5, below.
+
+---
+
+## 2026-12-27 — "Verified safe" wording and test counts (batch 5)
+
+42 pages. Same rules as before: say what was tested, in which flavor, and what the result was. URLs
+and section IDs are unchanged. One title changed because it was false (Isopure, "Clean Label
+Certified").
+
+- **Methodology box:** "130+ proteins tested, Clean 16 certification" was on 6 pages, not the "about
+  20" batch 4 noted. Clean Label Project (CLP) tested 160 powders for its January 2025 report, and the
+  Clean Sixteen is a list, not a certification. CLP's web list of tested products says 165.
+- **CLP's own list of tested products** (cleanlabelproject.org) shows products that did *not* make the
+  Clean Sixteen: Six Star 100% Whey (3 flavors), Ghost Vegan (2), Muscle Milk Genuine powder (2),
+  Isopure (4 more), MuscleTech Nitro-Tech (1). It gives no figures for them. Pages said some of these
+  were never tested. No entry for Boost, BSN, Thorne, Myprotein, Naked or Equate.
+- **Isopure:** no Purity Award found. Zero Carb Unflavored is on the Clean Sixteen; nothing else is.
+- **Dymatize:** four pages gave CR's Super Mass Gainer result to a lean "hydrolyzed isolate". That's
+  ISO100, which CR hasn't tested. Super Mass Gainer is 52 g and 1,280 calories. No ISO100 Amazon link
+  exists on the site; `amzn.to/3Wl18B2` goes to the Super Mass Gainer.
+- **Six Star:** the page had Equate's result as 42% and "#1 safest chocolate". It's 55%. 42% is Clean
+  Simple Eats. "Budget brands have more lead" had no source and doesn't match the results.
+- **Pregnancy, teen and weight-loss pages:** no product is called safe for pregnancy or teens. Health
+  claims now cite CDC, ATSDR or FDA, or were removed ("teens absorb 4-5x more", "20-30%", a CDC quote
+  CDC didn't write, Prop 65 annual-limit math). CR's level is for adults.
+- **Boost:** the "low-carb" recipe used MuscleTech Mass Gainer, which is mostly carbohydrate. It now
+  uses ON Gold Standard.
+- **Main ranking list:** "over California's safe limit" is now "of CR's level of concern"; "all 5
+  January additions passed" is 4 of 5 (Ritual 107%); "9 of 11 plant" is 9 of 10 (October).
+- **Costco guide:** ON and Body Fortress don't hold a Purity Award that we can show. They're on the
+  Clean Sixteen (Vanilla Ice Cream; Vanilla). Levels does hold one.
+- **Creatine guides:** "verified safe" is now the certification itself (NSF Certified for Sport or
+  Informed Choice). NSF doesn't publish a lead figure.
+- **Naked Vegan Mass Gainer** is about $5 to $6 a serving on every page (8 lb tub, 11 servings, $56 to
+  $70 at nakednutrition.com and Walmart).
+- **"MG" headers:** the CSS uppercases `th`, which turned µg into MG on six pages. The unit is wrapped
+  in `text-transform: none`. Three rank badges had the same problem (Ascent, RYSE). Do that for any new
+  µg header or badge.
+- **Phone tables:** wide tables on five of the edited pages (Boost, Ghost, Isopure, ON Gold Standard,
+  Transparent Labs) now scroll inside `overflow-x: auto` instead of widening the page.
+- **Unsourced quotes removed:** Six Star "packaging" quotes, CR's supposed selection rules and a "we
+  contacted customer support" line on the Ghost page.
+- One teen-page Amazon link (`amzn.to/4fR6tLm`) went to a promo page with someone else's tag. Replaced.
+
+**Left alone:** the weight-loss page's title and H1 ("Tested Safe") and Truvani's title ("Is It
+Verified Safe?"); the survey report, which quotes its own question; the comment in `protein-poll.js`.
 
 ---
 
