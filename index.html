@@ -35,7 +35,7 @@
   "url": "https://cleanproteinlist.com/",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://cleanproteinlist.com/search?q={search_term_string}",
+    "target": "https://cleanproteinlist.com/brand-database.html?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 }
@@ -105,13 +105,17 @@
 <!-- Hero -->
 <div class="hero-parallax">
     <img src="images/hero-protein-lead-warning.jpeg"
-         alt="Consumer Reports Lead Testing Warning">
+         alt="Scoop of protein powder next to an open tub and a shaker ball">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-        <h1>One Year After the<br>Protein Lead Report</h1>
-        <p class="hero-sub">7 lawsuits, 0 testing laws, and awareness up from 30% to 54%: what changed since Consumer Reports' October 2025 findings</p>
-        <a href="blog/consumer-reports-protein-lead-report-one-year-later-2026.html" class="cta-button cta-button-quiz">Read the One-Year Report &rarr;</a>
-        <p style="margin-top:14px;font-size:15px;"><a href="blog/lead-in-protein-powder-list.html" style="color:#fff;text-decoration:underline;opacity:.9;">or see all 28 brands ranked by lead</a></p>
+        <h1>Has your protein powder<br>been tested for lead?</h1>
+        <p class="hero-sub">Type your brand. We'll show you the published result, or tell you there isn't one.</p>
+        <form action="brand-database.html" method="get" class="brand-search brand-search-hero" role="search">
+            <label for="hero-brand" class="visually-hidden">Protein powder brand</label>
+            <input type="search" id="hero-brand" name="q" placeholder="Your protein brand" autocomplete="off" required>
+            <button type="submit">Check my brand</button>
+        </form>
+        <p style="margin-top:18px;font-size:15px;"><a href="blog/lead-in-protein-powder-list.html" style="color:#fff;text-decoration:underline;opacity:.9;">or see all 28 products Consumer Reports tested</a></p>
     </div>
 </div>
 
@@ -188,28 +192,15 @@
             <!-- TOOL CARD 1: BRAND CHECKER -->
             <div class="tool-card">
                 <h3>Check Your Brand</h3>
-                <p>See if your protein was tested by Consumer Reports and whether it's safe for daily use.</p>
+                <p>See if Consumer Reports or Clean Label Project has published a lead result for your protein, and which flavor it covers.</p>
 
-                <select id="home-brand-quick">
-                    <option value="">Select your brand...</option>
-                    <optgroup label="Verified Safe">
-                        <option value="safe-muscletech">MuscleTech Mass Gainer</option>
-                        <option value="safe-cse">Clean Simple Eats</option>
-                        <option value="safe-owyn">OWYN Pro Elite</option>
-                        <option value="safe-dymatize">Dymatize Super Mass Gainer</option>
-                        <option value="safe-on">Optimum Nutrition</option>
-                    </optgroup>
-                    <optgroup label="Unsafe — Avoid">
-                        <option value="unsafe-naked">Naked Nutrition</option>
-                        <option value="unsafe-garden">Garden of Life</option>
-                        <option value="unsafe-huel">Huel Black Edition</option>
-                    </optgroup>
-                    <option value="other">Not listed — check all 28 &rarr;</option>
-                </select>
+                <form action="brand-database.html" method="get" class="brand-search" role="search">
+                    <label for="card-brand" class="visually-hidden">Protein powder brand</label>
+                    <input type="search" id="card-brand" name="q" placeholder="Your protein brand" autocomplete="off" required>
+                    <button type="submit">Check my brand</button>
+                </form>
 
-                <div id="home-brand-result" style="display:none;" class="tool-result"></div>
-
-                <a href="tools.html#brand-checker" class="tool-cta">Check All 28 Tested Brands &rarr;</a>
+                <a href="brand-database.html" class="brand-browse">Browse every product we list &rarr;</a>
             </div>
 
             <!-- TOOL CARD 2: PROTEIN CALCULATOR -->
@@ -237,7 +228,7 @@
                 <p>If you've been using contaminated protein, calculate your cumulative lead exposure.</p>
 
                 <div class="callout-box">
-                    <strong>Used Naked Nutrition, Garden of Life, or Huel daily?</strong> Check your exposure immediately.
+                    <strong>Used Naked Nutrition Vegan Mass Gainer, Huel Black Edition or Garden of Life Sport daily?</strong> These had the three highest lead results in Consumer Reports' October 2025 tests.
                 </div>
 
                 <a href="tools.html#lead-calculator" class="tool-cta warning">Calculate My Lead Exposure &rarr;</a>
@@ -252,28 +243,6 @@
 </section>
 
 <script>
-// Mini brand checker on homepage
-document.getElementById('home-brand-quick').addEventListener('change', function() {
-    const value = this.value;
-    const brandName = this.options[this.selectedIndex].text;
-    const result = document.getElementById('home-brand-result');
-
-    if (!value) { result.style.display = 'none'; return; }
-
-    if (value.startsWith('safe-')) {
-        result.className = 'tool-result safe';
-        result.innerHTML = '<strong>' + brandName + '</strong> is verified safe &mdash; lead below detection or minimal.';
-    } else if (value.startsWith('unsafe-')) {
-        result.className = 'tool-result unsafe';
-        result.innerHTML = '<strong>' + brandName + '</strong> is unsafe &mdash; 5&ndash;15&times; over safe lead limit.';
-    } else {
-        result.className = 'tool-result neutral';
-        result.innerHTML = 'Check all 28 tested brands for full results.';
-    }
-
-    result.style.display = 'block';
-});
-
 // Mini protein calculator on homepage
 function updateProteinCalc() {
     const weight = parseFloat(document.getElementById('home-weight-quick').value);

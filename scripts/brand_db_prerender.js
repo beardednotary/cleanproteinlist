@@ -38,7 +38,7 @@ const rows = BRANDS.slice()
     const rm = META.ratings[b.rating];
     const info = b.url
       ? `<a class="db-link" href="${b.url}">Read analysis →</a>`
-      : `<a class="db-link alt" href="${b.alt.url}">Untested — try ${b.alt.name} →</a>`;
+      : `<a class="db-link alt" href="${b.alt.url}">No published result — try ${b.alt.name} →</a>`;
     return `<tr><td class="rating-cell" title="${b.rating}">${rm.sym}</td>` +
       `<td><span class="brand-name">${b.name}</span>${b.cert ? `<span class="brand-kw">${b.cert}</span>` : ''}</td>` +
       `<td><span class="type-tag ${b.type.toLowerCase()}">${b.type}</span></td>` +

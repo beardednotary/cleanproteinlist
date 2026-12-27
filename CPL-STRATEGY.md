@@ -6,6 +6,29 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-26 (b) — Homepage hook replaced with a brand search; brand database completed
+
+- **Homepage hero** (owner picked the hook): "Has your protein powder been tested for lead?" with a
+  search box that opens `brand-database.html?q=...`. The one-year CR article is still the featured
+  article lower down. Title and meta description unchanged.
+- **"Check Your Brand" card:** the dropdown labeled whole brands "verified safe" (ON, OWYN) or
+  "unsafe" (Naked, Garden of Life) from one tested product each. Replaced with the same search. The
+  exposure card now names the three products instead of the brands.
+- **`includes/brands-data.js`: 49 → 68 products.** Added the 10 CR products it was missing (Equate, KOS,
+  Equip, PlantFusion, MuscleMeds, Serious Mass, ON shake, Momentous Plant, Transparent Labs and
+  Dymatize mass gainers) and 9 Clean Sixteen products. Figures checked against CR's two articles and
+  results PDF, and CLP's tested-products page and one-sheet. Legion Whey+, Ka'Chava and Pure Protein
+  said "not yet tested"; CLP did test them and published no figure.
+- **Keep all 28 CR and all 16 Clean Sixteen products listed.** The "no result" message says a brand
+  that isn't found is on neither list.
+- **Search:** `cplFindBrands()` handles typos, spacing and product names. On 3,893 real poll entries
+  it finds a listed brand for 71%, up from 46%. When only the brand matches, the page says so.
+- The search text is now escaped. Before this, a crafted `?q=` link could run script on the page.
+- Still open: `tools.html#brand-checker` has the same whole-brand "Verified Safe / Dangerous" labels, and
+  the homepage numbers strip says brands "exceeded safe lead limits".
+
+---
+
 ## 2026-12-26 — Brand Safety Search Index: December edition
 
 - `research/protein-brand-safety-index.html` updated from the live poll, data through 2026-12-25:
