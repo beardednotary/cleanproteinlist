@@ -43,11 +43,11 @@
         .db-pill:hover { background: #e2efe8; }
         .db-pill.active { background: #2d6a4f; color: #fff; border-color: #2d6a4f; }
 
-        .db-count { font-size: 13px; color: #888; margin: 6px 0 14px; }
+        .db-count { font-size: 13px; color: #666; margin: 6px 0 14px; scroll-margin-top: 90px; overflow-wrap: anywhere; }
 
         /* Legend */
         .db-legend { display: flex; flex-wrap: wrap; gap: 16px; background: #f8f9fa; border: 1px solid #eee; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; color: #555; }
-        .db-legend span { white-space: nowrap; }
+        .db-legend span { white-space: normal; }
 
         /* Table */
         .db-table-scroll { overflow-x: auto; }
@@ -58,7 +58,7 @@
         table.db tbody tr:hover td { background: #f0f7f3; }
         .rating-cell { font-size: 18px; white-space: nowrap; }
         .brand-name { font-weight: 700; color: #1a1a18; }
-        .brand-kw { display:block; font-size: 12px; color:#aaa; font-weight:400; }
+        .brand-kw { display:block; font-size: 13px; color:#555; font-weight:400; }
         .type-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eef2ff; color: #3b5bdb; font-weight: 600; white-space: nowrap; }
         .type-tag.plant { background:#e9f7ef; color:#1f8a4c; }
         .type-tag.rtd { background:#fff3e0; color:#c46a10; }
@@ -71,6 +71,10 @@
         .db-link { font-weight:600; color:#2d6a4f; text-decoration:none; font-size:14px; white-space:nowrap; }
         .db-link:hover { text-decoration:underline; }
         .db-link.alt { color:#c46a10; }
+
+        .db-similar { background:#fff8f0; border-left:4px solid #e07a2f; padding:12px 16px; margin:0 0 14px; font-size:14px; color:#555; }
+        .db-similar strong { overflow-wrap:anywhere; }
+        .db-noresult h3 { overflow-wrap:anywhere; }
 
         /* No-result helper (the anti-dead-end) */
         .db-noresult { background:#fff8f0; border:2px solid #e07a2f; border-radius:12px; padding:24px 28px; margin:20px 0; }
@@ -90,7 +94,7 @@
       "name": "Protein Brand Safety Database",
       "url": "https://cleanproteinlist.com/brand-database.html",
       "about": "Heavy-metal safety ratings for protein powder and shake brands",
-      "dateModified": "2026-07-09",
+      "dateModified": "2026-12-26",
       "isPartOf": { "@type": "WebSite", "url": "https://cleanproteinlist.com" }
     }
     </script>
@@ -117,8 +121,8 @@
 
     <main class="db-wrap">
         <h1>Protein Brand Safety Database</h1>
-        <p class="db-lede">Type any protein brand to see its heavy-metal safety rating, lead-level band, and price tier. If we haven't tested a brand yet, we'll point you to a certified option in the same category — no dead ends.</p>
-        <p class="db-fresh">Last updated December 13, 2026 · Ratings based on Consumer Reports (Oct 2025 &amp; Jan 2026) and Clean Label Project data.</p>
+        <p class="db-lede">Type any protein brand to see its heavy-metal safety rating, lead-level band, and price tier. If there's no published lead result, we'll say so and point you to a product that has one.</p>
+        <p class="db-fresh">Last updated December 26, 2026 · Ratings based on Consumer Reports (Oct 2025 &amp; Jan 2026) and Clean Label Project data.</p>
 
         <div class="db-search-shell">
             <input type="text" id="dbSearch" placeholder="Search a brand — e.g. Designer Whey, Tera's, Orgain, Nutricost…" autocomplete="off" aria-label="Search brands">
@@ -137,14 +141,14 @@
             <button class="db-pill" data-filter="rating" data-val="safe">✅ Safe</button>
             <button class="db-pill" data-filter="rating" data-val="caution">⚠️ Caution</button>
             <button class="db-pill" data-filter="rating" data-val="avoid">❌ Avoid</button>
-            <button class="db-pill" data-filter="rating" data-val="untested">❓ Not yet tested</button>
+            <button class="db-pill" data-filter="rating" data-val="untested">❓ No published result</button>
         </div>
 
         <div class="db-legend">
             <span>✅ <strong>Safe</strong> — CR &ldquo;better for daily use&rdquo;, or on Clean Label Project&rsquo;s Clean Sixteen (listed flavor only)</span>
             <span>⚠️ <strong>Caution</strong> — CR &ldquo;okay occasionally&rdquo;</span>
             <span>❌ <strong>Avoid</strong> — CR &ldquo;limit to once a week&rdquo; or &ldquo;avoid&rdquo;</span>
-            <span>❓ <strong>Not yet tested</strong> — no independent data; see alternative</span>
+            <span>❓ <strong>No published result</strong> — not tested by CR or CLP, or tested by CLP with no figure published</span>
             <span>💲 <strong>$</strong> &lt;$1 · <strong>$$</strong> $1–2 · <strong>$$$</strong> $2+ /serving (approx.)</span>
         </div>
 
@@ -168,51 +172,70 @@
 <!-- brands:start -->
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Body Fortress Super Advanced Whey (Vanilla)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Vanilla only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier">$<span class="muted">$$</span></span> <span style="font-size:11px;color:#aaa">~$0.67</span></td><td><a class="db-link" href="blog/body-fortress-protein-powder-lead-testing-budget-clean-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">BSN Syntha-6</span><span class="brand-kw">CR Oct 2025: 46% of CR's level of concern (Vanilla Ice Cream) · Better for daily</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/bsn-syntha-6-safety-analysis.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">BulkSupplements Whey Protein Isolate</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (this product only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Cellucor Whey Sport (Vanilla)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Vanilla only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Clean Simple Eats Protein Powder</span><span class="brand-kw">CR Jan 2026: 42% of CR's level of concern (Chocolate Brownie Batter) · lowest of the 5 in that round</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/consumer-reports-new-protein-powder-tests-january-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Dymatize ISO100 (Gourmet Vanilla)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect lead, cadmium, mercury, arsenic (Gourmet Vanilla only) · Informed Choice</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.09</span></td><td><a class="db-link" href="blog/dymatize-iso-100-safety-analysis.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Dymatize Super Mass Gainer</span><span class="brand-kw">CR Oct 2025: 25% of CR's level of concern (Gourmet Vanilla) · Better for daily</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/safest-mass-gainer-lead-tested-ranked-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Equate Whey Protein Powder</span><span class="brand-kw">CR Jan 2026: 55% of CR's level of concern (Rich Chocolate) · Better for daily</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/consumer-reports-new-protein-powder-tests-january-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Garden of Life Certified Grass Fed Whey (Vanilla)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Vanilla only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">GNC Pro Performance 100% Whey (Banana Cream)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Banana Cream only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Isopure Zero Carb (Unflavored)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Unflavored only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/isopure-protein-powder-lead-testing-safety-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Levels Grass-Fed Whey</span><span class="brand-kw">Not CR-tested · CLP Purity Award (no lead figure published)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier">$<span class="muted">$$</span></span> <span style="font-size:11px;color:#aaa">~$0.75</span></td><td><a class="db-link" href="blog/levels-protein-powder-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Momentous Whey Protein Isolate</span><span class="brand-kw">CR Oct 2025: 30% of CR's level of concern (Vanilla) · NSF Certified for Sport (Essential Grass-Fed Whey)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier">$$$<span class="muted"></span></span> <span style="font-size:11px;color:#aaa">~$2.50</span></td><td><a class="db-link" href="blog/momentous-protein-safety-analysis.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">MuscleTech 100% Mass Gainer</span><span class="brand-kw">CR Oct 2025: lead not detected (Vanilla Milkshake) · the only non-detect of 23</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier">$<span class="muted">$$</span></span> <span style="font-size:11px;color:#aaa">~$0.94</span></td><td><a class="db-link" href="blog/muscletech-mass-gainer-safety.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Nutrabox 100% Whey (Mango)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Mango only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Optimum Nutrition Gold Standard 100% Whey (powder)</span><span class="brand-kw">CR Oct 2025: 56% of CR's level of concern (Chocolate) · CLP Clean Sixteen: Vanilla Ice Cream · NSF Certified for Sport</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier">$<span class="muted">$$</span></span> <span style="font-size:11px;color:#aaa">~$0.75</span></td><td><a class="db-link" href="blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">OWYN Pro Elite (RTD)</span><span class="brand-kw">CR Oct 2025: 88% of CR's level of concern (Chocolate) · Better for daily · lowest plant-based product tested</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.33</span></td><td><a class="db-link" href="blog/owyn-pro-elite-protein-powder-safety-only-safe-plant-protein-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Premier Protein Powder</span><span class="brand-kw">CR Jan 2026: 77% of CR's level of concern (Chocolate Milkshake) · CLP Clean Sixteen: Vanilla Milkshake · powder only</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/premier-protein-lead-testing.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Puori PW1 (Bourbon Vanilla)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Bourbon Vanilla only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Ritual Essential Protein Pregnancy & Postpartum</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (this product only)</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">RYSE Loaded Protein (Jet-Puffed Marshmallow)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Jet-Puffed Marshmallow only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ryse-protein-powder-lead-testing-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Transparent Labs Mass Gainer</span><span class="brand-kw">CR Oct 2025: 87% of CR's level of concern (Sweet Vanilla) · Better for daily</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/safest-mass-gainer-lead-tested-ranked-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Truvani Plant Protein</span><span class="brand-kw">CR Jan 2026: 93% of CR's level of concern (Chocolate) · Better for daily</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-low">Low</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/truvani-protein-lead-testing-results-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Vital Proteins Collagen Peptides (Unflavored)</span><span class="brand-kw">Collagen, not a complete protein · CLP Clean Sixteen: non-detect (Unflavored only)</span></td><td><span class="type-tag collagen">Collagen</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-free-protein-brands-ranked-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Wellbeing Nutrition Whey Protein Isolate (Unflavored)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Unflavored only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="safe">✅</td><td><span class="brand-name">Wicked Protein Clear Whey Isolate (Cherry Limeade)</span><span class="brand-kw">Not CR-tested · CLP Clean Sixteen: non-detect (Cherry Limeade only)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-nd">Non-detect</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/heavy-metals-protein-shakes-brands-2025-report.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Ensure Plant-Based Protein Shake</span><span class="brand-kw">CR Oct 2025: 132% of CR's level of concern (Chocolate) · Okay occasionally</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ensure-protein-shakes-safety-lead-testing-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Equip Foods Prime Protein</span><span class="brand-kw">CR Oct 2025: 144% of CR's level of concern (Chocolate) · Okay occasionally</span></td><td><span class="type-tag beef">Beef</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-in-protein-powder-list.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Jocko Fuel Mölk Protein Shake (RTD, Chocolate)</span><span class="brand-kw">CR Oct 2025: 199% of CR's level of concern · Okay occasionally · class actions filed 2026</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/jocko-protein-lawsuit-lead-contamination-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">KOS Organic Superfood Plant Protein</span><span class="brand-kw">CR Oct 2025: 112% of CR's level of concern (Vanilla) · Okay occasionally</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-in-protein-powder-list.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Muscle Milk Pro Advanced Nutrition Shake (RTD)</span><span class="brand-kw">CR Oct 2025: 128% of CR's level of concern (Chocolate) · Okay occasionally</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/muscle-milk-lead-testing-safety-analysis-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">MuscleMeds Carnivor Mass</span><span class="brand-kw">CR Oct 2025: 247% of CR's level of concern (Chocolate Peanut Butter) · Okay occasionally</span></td><td><span class="type-tag beef">Beef</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/safest-mass-gainer-lead-tested-ranked-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Optimum Nutrition Gold Standard Protein Shake (RTD)</span><span class="brand-kw">CR Oct 2025: 150% of CR's level of concern (Chocolate) · Okay occasionally · the powder is a different result</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-in-protein-powder-list.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Optimum Nutrition Serious Mass</span><span class="brand-kw">CR Oct 2025: 0.61 µg lead per serving, above CR's 0.5 µg level of concern (Vanilla) · Okay occasionally · inorganic arsenic at 202%</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/safest-mass-gainer-lead-tested-ranked-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Orgain Organic Plant-Based Protein</span><span class="brand-kw">CR Oct 2025: 143% of CR's level of concern (Vanilla Bean) · Okay occasionally · class actions filed 2026</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/costco-orgain-protein-powder-lawsuit-heavy-metals-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">PlantFusion Complete Protein</span><span class="brand-kw">CR Oct 2025: 140% of CR's level of concern (Creamy Vanilla Bean) · Okay occasionally</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-in-protein-powder-list.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Quest Protein Shake (RTD)</span><span class="brand-kw">CR Oct 2025: 161% of CR's level of concern (Chocolate) · Okay occasionally · Prop 65 notice + class action</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/quest-protein-shake-lawsuit-lead-prop65-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Ritual Essential Protein Daily Shake</span><span class="brand-kw">CR Jan 2026: 107% of CR's level of concern (Chocolate) · Okay occasionally · Prop 65 notice 2026</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/consumer-reports-new-protein-powder-tests-january-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="caution">⚠️</td><td><span class="brand-name">Vega Premium Sport Protein</span><span class="brand-kw">CR Oct 2025: 185% of CR's level of concern (Chocolate) · Okay occasionally · also high cadmium</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-mod">Moderate</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/owyn-vs-vega-orgain-garden-of-life-safe-plant-protein-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="avoid">❌</td><td><span class="brand-name">Garden of Life Sport Organic Plant-Based Protein</span><span class="brand-kw">CR Oct 2025: 564% of CR's level of concern (Vanilla) · Limit to once a week · class action filed</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-high">High</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/garden-of-life-lawsuit-lead-contamination-class-action-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="avoid">❌</td><td><span class="brand-name">Huel Black Edition</span><span class="brand-kw">CR Oct 2025: 1,288% of CR's level of concern (Chocolate) · Avoid · also high cadmium</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-vhigh">Very high</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/huel-black-edition-lead-content.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="avoid">❌</td><td><span class="brand-name">Momentous 100% Plant Protein</span><span class="brand-kw">CR Oct 2025: 476% of CR's level of concern (Chocolate) · Limit to once a week · discontinued, per Momentous</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-high">High</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/lead-in-protein-powder-list.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="avoid">❌</td><td><span class="brand-name">Naked Nutrition Vegan Mass Gainer</span><span class="brand-kw">CR Oct 2025: 1,572% of CR's level of concern (Vanilla) · Avoid · highest of 23</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-vhigh">Very high</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/naked-nutrition-vegan-mass-gainer-lead.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ascent Native Fuel</span><span class="brand-kw">CLP tested (Chocolate), not on Clean Sixteen · no published figure</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ascent-protein-powder-lead-testing-safety-2025.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Boost</span><span class="brand-kw">Analysis available</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/boost-protein-shakes-safety-lead-testing-2025.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Designer Whey</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">Untested — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">EarthChimp</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">Untested — try Truvani Plant Protein (Chocolate) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Elevation (Aldi)</span><span class="brand-kw">See Kirkland vs Elevation</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/kirkland-vs-elevation-protein-lead-testing.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Boost</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/boost-protein-shakes-safety-lead-testing-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Designer Whey</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">No published result — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">EarthChimp</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">No published result — try Truvani Plant Protein (Chocolate) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Elevation (Aldi)</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/kirkland-vs-elevation-protein-lead-testing.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ensure (other formulas)</span><span class="brand-kw">Only the Plant-Based shake was CR-tested</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ensure-protein-shakes-safety-lead-testing-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Fairlife Core Power</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/fairlife-protein-shakes-safety-lead-testing-2025.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">FlavCity</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">Untested — try Truvani Plant Protein (Chocolate) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ghost Protein</span><span class="brand-kw">Not tested by CR · CLP tested Ghost Vegan only</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ghost-protein-powder-lead-testing-2025.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Just Ingredients</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">Untested — try Truvani Plant Protein (Chocolate) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ka'Chava</span></td><td><span class="type-tag meal">Meal</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">Untested — try Truvani Plant Protein (Chocolate) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Kirkland Signature</span><span class="brand-kw">See Kirkland vs Elevation</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/kirkland-vs-elevation-protein-lead-testing.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Legion Whey+</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">Untested — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">FlavCity</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">No published result — try Truvani Plant Protein (Chocolate) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ghost Protein</span><span class="brand-kw">Whey not tested by CR or CLP · CLP tested Ghost Vegan, not on Clean Sixteen</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/ghost-protein-powder-lead-testing-2025.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Just Ingredients</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">No published result — try Truvani Plant Protein (Chocolate) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Ka'Chava</span><span class="brand-kw">CLP tested, not on Clean Sixteen · no published figure</span></td><td><span class="type-tag meal">Meal</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/truvani-protein-lead-testing-results-2026.html">No published result — try Truvani Plant Protein (Chocolate) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Kirkland Signature</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/kirkland-vs-elevation-protein-lead-testing.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Legion Whey+</span><span class="brand-kw">CLP tested, not on Clean Sixteen · no published figure</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">No published result — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">MyProtein Impact Whey Isolate</span><span class="brand-kw">Not tested by CR or CLP · Informed Choice (banned substances) · 2020 Prop 65 settlement (lead/cadmium)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.10</span></td><td><a class="db-link" href="blog/myprotein-impact-whey-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">NOW Sports Whey Isolate</span><span class="brand-kw">Not tested by CR or CLP · Informed Sport (banned substances)</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.15</span></td><td><a class="db-link" href="blog/now-sports-whey-protein-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Nurri Ultra-Filtered</span><span class="brand-kw">Analysis available</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/nurri-protein-shake-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Nurri Ultra-Filtered</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/nurri-protein-shake-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Nutricost Whey</span><span class="brand-kw">Not tested by CR or CLP</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.40</span></td><td><a class="db-link" href="blog/nutricost-whey-protein-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Premier Protein Shakes (RTD)</span><span class="brand-kw">Never tested by CR or CLP — powder results don't apply</span></td><td><span class="type-tag rtd">RTD</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/premier-protein-lead-testing.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Promix</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">Untested — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Pure Protein</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">Untested — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Promix</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">No published result — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Pure Protein</span><span class="brand-kw">CLP tested 100% Whey, not on Clean Sixteen · no published figure</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">No published result — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Six Star Pro Nutrition</span><span class="brand-kw">CLP tested 3 products, none on Clean Sixteen · no published figure</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/six-star-protein-powder-lead-testing-safety-2025.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Sunwarrior</span><span class="brand-kw">CLP tested (Warrior Blend Vanilla), not on Clean Sixteen · no published figure</span></td><td><span class="type-tag plant">Plant</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/sunwarrior-protein-powder-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
-<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Tera's Whey</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">Untested — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
+<tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Tera's Whey</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link alt" href="blog/dymatize-iso-100-safety-analysis.html">No published result — try Dymatize ISO100 (Gourmet Vanilla) →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Thorne Whey Protein Isolate</span><span class="brand-kw">NSF Certified for Sport (banned substances) · no CR or CLP lead result</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">Not yet tested</span></td><td><span class="price-tier muted">—</span></td><td><a class="db-link" href="blog/thorne-whey-protein-isolate-nsf-certified-safety-2026.html">Read analysis →</a></td></tr>
 <tr><td class="rating-cell" title="untested">❓</td><td><span class="brand-name">Transparent Labs Whey Isolate</span><span class="brand-kw">CLP tested, not on Clean Sixteen (no figure published) · Informed Choice + NSF Certified for Sport (banned substances) · brand publishes COAs</span></td><td><span class="type-tag whey">Whey</span></td><td><span class="lead-band lb-none">—</span></td><td><span class="price-tier">$$<span class="muted">$</span></span> <span style="font-size:11px;color:#aaa">~$1.80</span></td><td><a class="db-link" href="blog/transparent-labs-whey-protein-lead-testing-safety-2026.html">Read analysis →</a></td></tr>
 <!-- brands:end -->
@@ -271,6 +294,7 @@
       return `<span class="price-tier">${full}<span class="muted">${faded}</span></span>` + (p!=null?` <span style="font-size:11px;color:#aaa">~$${p.toFixed(2)}</span>`:'');
     }
 
+    // state.q is the search text as typed; cplFindBrands() handles case, spacing and typos
     const state = { type:'all', rating:'all', q:'', sort:'rating', dir:1 };
     const body = document.getElementById('dbBody');
     const countEl = document.getElementById('dbCount');
@@ -279,10 +303,6 @@
     function matches(b){
       if(state.type!=='all' && b.type!==state.type) return false;
       if(state.rating!=='all' && b.rating!==state.rating) return false;
-      if(state.q){
-        const hay = (b.name+' '+(b.kw||'')+' '+b.type).toLowerCase();
-        if(!hay.includes(state.q)) return false;
-      }
       return true;
     }
     function sortRows(rows){
@@ -297,13 +317,18 @@
         if(av<bv) return -1*d; if(av>bv) return 1*d; return a.name.localeCompare(b.name);
       });
     }
+    // The query comes from the address bar or the search box, so escape it before it goes into HTML
+    function esc(s){
+      return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
     function render(){
-      const rows = sortRows(BRANDS.filter(matches));
+      const found = window.cplFindBrands(state.q);
+      const rows = sortRows(found.rows.filter(matches));
       body.innerHTML = rows.map(b=>{
         const rm = RATING_META[b.rating];
         const info = b.url
           ? `<a class="db-link" href="${b.url}">Read analysis →</a>`
-          : `<a class="db-link alt" href="${b.alt.url}">Untested — try ${b.alt.name} →</a>`;
+          : `<a class="db-link alt" href="${b.alt.url}">No published result — try ${b.alt.name} →</a>`;
         return `<tr>
           <td class="rating-cell" title="${b.rating}">${rm.sym}</td>
           <td><span class="brand-name">${b.name}</span>${b.cert?`<span class="brand-kw">${b.cert}</span>`:''}</td>
@@ -313,19 +338,24 @@
           <td>${info}</td>
         </tr>`;
       }).join('');
-      countEl.textContent = `Showing ${rows.length} of ${BRANDS.length} brands`;
+      countEl.textContent = `Showing ${rows.length} of ${BRANDS.length} products` + (state.q ? ` for “${state.q}”.` : '') + (state.q && rows.length ? ' Each result covers only the product and flavor named.' : '');
 
-      // Anti-dead-end: query typed but nothing matched
-      if(state.q && rows.length===0){
+      // Say plainly what the search found: nothing, only the same brand, or a filtered-out match
+      if(state.q && found.how==='none'){
         noResEl.innerHTML = `<div class="db-noresult">
-          <h3>We don't have data on "${state.q}" yet</h3>
-          <p>That doesn't mean it's unsafe — just that it hasn't been independently lead-tested in the rounds we track. Here's the safe move while you wait: pick a third-party <strong>certified</strong> option in your category.</p>
+          <h3>We don't have a lead result for “${esc(state.q)}”</h3>
+          <p>It isn't one of the 28 products Consumer Reports tested in October 2025 and January 2026, or the 16 on Clean Label Project's Clean Sixteen list. That doesn't mean it's unsafe. It means we have no published result to show you.</p>
+          <p>These products do have one:</p>
           <div class="alts">
-            <a href="${ALT_WHEY.url}">Safe whey → ${ALT_WHEY.name}</a>
-            <a href="${ALT_PLANT.url}">Safe plant → ${ALT_PLANT.name}</a>
-            <a href="quiz.html">Request this brand →</a>
+            <a href="${ALT_WHEY.url}">Whey: ${ALT_WHEY.name}</a>
+            <a href="${ALT_PLANT.url}">Plant: ${ALT_PLANT.name}</a>
+            <a href="quiz.html">Ask us to add this brand</a>
           </div>
         </div>`;
+      } else if(state.q && found.how==='brand'){
+        noResEl.innerHTML = `<p class="db-similar">We don't list <strong>“${esc(state.q)}”</strong> exactly, so here's the closest brand we have. Don't apply a result to a different product or flavor.</p>`;
+      } else if(rows.length===0){
+        noResEl.innerHTML = `<p class="db-similar">Nothing matches those filters. Set Type and Rating back to All to see more.</p>`;
       } else {
         noResEl.innerHTML = '';
       }
@@ -333,7 +363,7 @@
 
     // Wire search
     document.getElementById('dbSearch').addEventListener('input', e=>{
-      state.q = e.target.value.trim().toLowerCase();
+      state.q = e.target.value.trim();
       render();
     });
     // Wire filter pills
@@ -358,10 +388,12 @@
     // Deep-link support: brand-database.html?q=designer+whey pre-fills the search
     (function(){
       var p = new URLSearchParams(window.location.search).get('q');
-      if(p){ var box=document.getElementById('dbSearch'); box.value=p; state.q=p.trim().toLowerCase(); }
+      if(p){ var box=document.getElementById('dbSearch'); box.value=p; state.q=p.trim(); }
     })();
 
     render();
+    // Arriving from a search on another page: skip past the filters to the answer
+    if(state.q) window.addEventListener('load', ()=> countEl.scrollIntoView({ block:'start' }));
     </script>
     <script src="includes/mobile-menu.js"></script>
 </body>
