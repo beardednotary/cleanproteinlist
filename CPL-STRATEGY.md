@@ -45,6 +45,21 @@ differ between pages (Momentous whey $2.50 vs $2.75); IndexNow for the 8 sitemap
 
 ---
 
+## 2026-12-26 — Brand Safety Search Index: December edition
+
+- `research/protein-brand-safety-index.html` updated from the live poll, data through 2026-12-25:
+  3,950 raw / 3,886 naming a brand / 3,409 deduplicated. `cpl-poll-index.py` reproduced the
+  October edition exactly (3,677 / 3,613 / 3,150) before the new run. Baseline for "Move" is
+  the October 14 edition, same method, ties share a rank.
+- Top five unchanged. Ascent #13 → T-10, Nutricost #8 → T-6 (8 and 9 new submissions, so small).
+  No cause attributed. No November edition was published, and the page says so.
+- `cpl-poll-index.py`: the API call now sends its own User-Agent. Formspree's Cloudflare returned
+  403 (error 1010) to Python's default one.
+- Only 259 new deduplicated responses in about ten weeks. The page still promises monthly
+  updates; the September and November editions were missed.
+
+---
+
 ## 2026-12-13 — Indexing checklist (Opus desktop CSV) run under Rule 11; Bing-safe merges; sitewide fact fixes
 
 **Input:** an Opus desktop chat's 40-row "CPL indexing cleanup checklist" CSV, built from GSC
