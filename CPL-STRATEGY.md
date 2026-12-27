@@ -33,11 +33,12 @@ batches 1 and 2. URLs and titles unchanged, except the Jocko title, which was fa
 - `consumer-reports-new-…-january-2026`: CR's PDFs list micrograms for every product, not two. The top-10
   list mixed two CR rounds and a different lab; now listed by round.
 - `ebt-…`: SNAP goes by the panel. Nutrition Facts is generally eligible, Supplement Facts isn't.
-  USDA's pages block automated reading, so this rests on USDA text in search results plus Propel.
+  Checked on USDA's own retailer notice in a browser on 2026-12-26: "Do not accept SNAP benefits for any
+  product with a Supplement Facts Label."
 - `best-cheap-…`: NOW Sports Labdoor certificate can't be found; row and source removed. CLP did test
   three Six Star flavors and published no figure.
 - `brands-data.js`: Levels safe → untested (Purity Award, no figure). Mapping comment updated. Database
-  is now 25 safe, 13 caution, 4 avoid, 26 no published result.
+  is now 25 safe, 13 caution, 4 avoid, 27 no published result (69, with the current Momentous whey).
 - `tools.html` brand checker groups now name the CR round and tier, and the flavor tested. Homepage
   numbers strip: "Products had more lead than CR's level of concern".
 
