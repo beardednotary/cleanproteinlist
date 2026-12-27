@@ -107,7 +107,7 @@ def fetch_api():
     auth = base64.b64encode(f":{key}".encode()).decode()
     rows, offset = [], 0
     while True:
-        req = urllib.request.Request(API.format(hashid, offset), headers={"Authorization": f"Basic {auth}"})
+        req = urllib.request.Request(API.format(hashid, offset), headers={"Authorization": f"Basic {auth}", "User-Agent": "poll-index/1.0"})
         with urllib.request.urlopen(req) as r:
             batch = json.load(r).get("submissions", [])
         if not batch:
