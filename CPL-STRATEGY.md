@@ -83,6 +83,43 @@ differ between pages (Momentous whey $2.50 vs $2.75); IndexNow for the 8 sitemap
 
 ---
 
+## 2026-12-26 — Invented or unsourced numbers (batch 2 of 3)
+
+Eleven pages. Each figure was traced to its source; where none was found it was removed, not
+replaced. Same rules as batch 1: CR percentages are "of CR's level of concern", the October 2025 and
+January 2026 rounds stay separate, and a result covers only the product and flavor tested. URLs,
+titles, H1s and section IDs are unchanged.
+
+- `stats.html`: 47% is Clean Label Project's share of 160 products over at least one safety level,
+  not CR's and not lead only. CR's own count is 16 of 23 over 0.5 µg. "14 of 15" plant proteins and
+  "450%" have no source. 57 sourced stats now. Ray's quote lost its "134+ brands" line.
+- `chocolate-…`: averages by flavor were invented. CR tested 12 chocolate products (10 over) and 11
+  vanilla (6 over). Two chocolate plant products are within CR's daily limit, so not "NEVER safe".
+- `orgain-…`: CR tested **Vanilla Bean**. Symptom timeline, rating schema and Black Friday box removed.
+- `nutricost-…`, `sunwarrior-…`: no public independent result, so "Untested". Dymatize Super Mass
+  Gainer isn't NSF certified. Sunwarrior has three Prop 65 settlements; none covers its protein powder.
+- `myprotein-…`: **"Verified Safe" → "Untested".** No public Labdoor certificate. The Prop 65
+  settlement names five Impact Whey flavors and carries no admission. Myprotein and NOW Sports Amazon
+  links removed from that page.
+- `prop-65-…`: CR says no Prop 65 judgments can be made from its findings. A warning is about
+  exposure, not a safety ruling. Extreme health claims removed.
+- `muscletech-…-review`: label numbers corrected, 4.5 rating schema removed, vanilla milkshake only.
+- `premier-…-vs-muscle-milk`: CR tested Muscle Milk's **shake** (Oct 2025) and Premier's **powder**
+  (Jan 2026), never Premier's shake. No winner between the shakes. Muscle Milk Pro has about 32 g of
+  protein, not 25 g. "Consumer consensus" quotes, scores and prices removed.
+- `huel-…`: Huel **did** respond (LADbible, Oct 16, 2025, and its own page: 1.5-2.2 µg by its own
+  tests, no lab reports linked). Black Edition isn't oat-based. Cadmium result (9.21 µg) added.
+- `creapure-vs-regular-…`: step-by-step process claims for AlzChem and for "China/India" makers had no
+  source. Price table removed. **Muscle Feast IS on creapure.com/en/buy-here (checked 12-26); the
+  12-13 note says it isn't.** Myprotein isn't on it. BulkSupplements unflavored (NSF listing 1796571)
+  and Bare Performance (1675505) are NSF Certified for Sport.
+
+**Not done, needs a pass:** `creapure-creatine-brands-complete-list` still says Muscle Feast isn't on
+the partner page and still has "110+"; "134+ brands" and "21 verified-safe" on other pages;
+`cpl-data.json` README/Rule 7 say CR doesn't publish micrograms (it does, in the PDF).
+
+---
+
 ## 2026-12-13 — Indexing checklist (Opus desktop CSV) run under Rule 11; Bing-safe merges; sitewide fact fixes
 
 **Input:** an Opus desktop chat's 40-row "CPL indexing cleanup checklist" CSV, built from GSC
