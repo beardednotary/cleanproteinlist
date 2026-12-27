@@ -29,6 +29,45 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-26 — Factual errors that could mislead on safety (batch 1 of 3)
+
+Found while setting up the Facebook Page posts (PR 3): many pages had errors, so no post links to
+them. Batch 1 is the pages that could mislead someone about safety. Batches 2 (unsourced numbers)
+and 3 (out of date or small) wait for the owner's go-ahead.
+
+**Pages:** `owyn-pro-elite-…`, `how-to-test-protein-powder-for-lead-2025`, `optimum-nutrition-gold-standard-…`,
+`bsn-syntha-6-…`, `body-fortress-…`, `truvani-…`, `best-protein-powder-2025`, `quiz.html`, `results.html`,
+plus four message strings in `includes/protein-poll.js`. URLs and `<title>`s unchanged.
+
+**Main fixes:**
+- OWYN: "no restrictions" and the pregnancy/children recommendation → CR's limit of 1 a day, ask a doctor
+  first. Removed Product schema with an invented 5.0 rating and a 5-star "review" credited to CR.
+- How to test: "sell or donate" a failing tub → don't; get a refund, report it to FDA. NSF tests each lot for
+  banned substances; heavy metals are part of certification, not a per-lot result. "Under 1 ppm is safe" removed.
+- ON: "completely safe" and "Serious Mass wasn't tested" → CR tested three ON products: whey 56%, Gold Standard
+  shake 150%, Serious Mass 202% for inorganic arsenic. Removed the invented 5.0 / 125-review rating.
+- BSN: "too low to measure" → 0.23 µg (46%). "100x less" → about 33x less than Naked, 27x less than Huel.
+- Body Fortress: not a Walmart house brand (owned by 1440 Foods). Claims of identical testing and factories removed.
+- Truvani: "verified safe" / "passes Prop 65" → 93%, 1 a day, chocolate only; cadmium 3.27 µg (about 80% of 4.1).
+- Best protein powder: "1 of 23 plant proteins" → 1 of 10. GoL Sport and Momentous plant moved out of "avoid"
+  (CR: about once a week). The made-up "Dymatize Super Mass Gainer Isolate" → ISO100 (Clean Sixteen, Gourmet
+  Vanilla). #10 Ascent ("certified clean", but no published result) → Premier Protein powder.
+- Quiz results: brand matching was broken. "Naked Nutrition Vegan Mass Gainer" and "Huel Black Edition" (typed)
+  returned ON Gold Standard, "better for daily", because "on" matched inside the names. Quest, Premier, Muscle Milk and Body Fortress
+  (menu choices) were called untested. Now whole-word matching, all 28 CR results and the Clean Sixteen, flavor
+  and limit shown, and "we don't have a published result" instead of "not tested".
+
+**Correction to an older assumption:** CR *does* publish micrograms for every product, in the methodology and
+results PDFs (Oct 2025 and Jan 2026), not only for Naked and Huel. `cpl-data.json` (`ug_source: NOT PUBLISHED
+BY CR`), its README note 1 and Rule 7 still say otherwise. Left as they are for the owner to decide. Until they
+change, `cpl-audit.py` shows 3 new "conflicts" (22 total, was 19 on main): the PDF figures on these pages against
+older derived ones elsewhere (OWYN 0.43 vs ~0.44, Orgain 0.70 vs 0.72), and BSN's 0.20 µg *arsenic* read as lead.
+
+**Not done:** batches 2 and 3; the old "Benchmark: Prop 65" methodology block on about 20 other pages; prices that
+differ between pages (Momentous whey $2.50 vs $2.75); IndexNow for the 8 sitemap URLs (after merge).
+
+---
+
 ## 2026-12-26 — Brand Safety Search Index: December edition
 
 - `research/protein-brand-safety-index.html` updated from the live poll, data through 2026-12-25:

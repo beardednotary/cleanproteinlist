@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Protein Powder Safety Report | Clean Protein List</title>
-    <meta name="description" content="Your personalized protein powder safety report based on Consumer Reports October 2025 testing. See if your brand is safe and get verified alternatives.">
+    <meta name="description" content="See the published lead result for your protein powder from Consumer Reports (October 2025 and January 2026) or Clean Label Project, with the flavor tested and serving limit.">
     <link rel="stylesheet" href="style.css">
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RL8K3H3ZC"></script>
     <script>
@@ -436,7 +436,7 @@ text-decoration: underline;
 
     <!-- Recommendations Section -->
     <section class="recommendations-section">
-        <h2>✅ Verified Safe Alternatives</h2>
+        <h2>Alternatives With Low Published Results</h2>
         <div class="recommendations-grid" id="recommendations">
             <!-- Populated by JavaScript -->
         </div>
@@ -453,7 +453,7 @@ text-decoration: underline;
     <!-- Full Report CTA -->
     <div class="cta-box">
         <h2>📊 See Complete Rankings</h2>
-        <p>View all 23 products tested by Consumer Reports, ranked from safest to most contaminated.</p>
+        <p>See every product Consumer Reports tested, from lowest to highest lead.</p>
         <a href="blog/lead-in-protein-powder-list.html" class="cta-button">View Full Report →</a>
     </div>
 
@@ -465,7 +465,7 @@ text-decoration: underline;
 
 <footer>
     <div class="container">
-        <p>&copy; 2026 Clean Protein List. Based on Consumer Reports October 2025 testing.</p>
+        <p>&copy; 2026 Clean Protein List. Based on Consumer Reports testing (October 2025 and January 2026) and Clean Label Project&rsquo;s Clean Sixteen.</p>
         <p><a href="/">Home</a> | <a href="quiz.html">Take Quiz</a> | <a href="blog/lead-in-protein-powder-list.html">Full Report</a></p>
            </div>
 </footer>
@@ -474,252 +474,170 @@ text-decoration: underline;
 
 
 <script>
-    // Complete Product Database (Consumer Reports + Clean Label Project)
+    // Published results by product and flavor.
+    // cr25 = Consumer Reports, October 2025 (23 products); cr26 = Consumer Reports, January 2026 (5 powders).
+    // clp = Clean Label Project's Clean Sixteen (non-detect for lead, cadmium, mercury and arsenic; one flavor each).
+    // pct = % of CR's level of concern. For lead that level is 0.5 µg a day. Source for pct, limit and tier: cpl-data.json.
+    // terms = words that point to this product when a brand has more than one result.
+    const LINKS = {
+        on: "https://www.amazon.com/dp/B0015R3AH2?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0015R3AH2_1784355663862",
+        bsn: "https://www.amazon.com/dp/B000GP0NSI?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B000GP0NSI_1783571976691",
+        owyn: "https://www.amazon.com/dp/B0764GPB51?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0764GPB51_1783571931329",
+        truvani: "https://www.amazon.com/dp/B0DDQHLWFN?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0DDQHLWFN_1783023059550",
+        premier: "https://www.amazon.com/dp/B0D4X2RXP8?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0D4X2RXP8_1783572035217"
+    };
+    const JAN = "blog/consumer-reports-new-protein-powder-tests-january-2026.html";
+    const LIST = "blog/lead-in-protein-powder-list.html";
+
     const proteinProducts = [
-        // CONSUMER REPORTS TESTED - SAFE (Rank 1-7)
-        {
-            rank: 1,
-            brand: "MuscleTech",
-            fullName: "MuscleTech 100% Mass Gainer",
-            leadLevel: "Not detected",
-            maxServings: "No limit",
-            guidance: "Better for daily consumption",
-            type: "Whey-based mass gainer",
-            bestFor: "Bulking, mass gaining, hardgainers",
-            price: "$3/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://amzn.to/3IZsKsr",
-            articleLink: "blog/muscletech-mass-gainer-safety.html"
-        },
-        {
-            rank: 2,
-            brand: "Dymatize",
-            fullName: "Dymatize Super Mass Gainer",
-            leadLevel: "25% of CR&rsquo;s level of concern",
-            maxServings: "4 per day",
-            guidance: "Better for daily consumption",
-            type: "Whey-based mass gainer",
-            bestFor: "Mass gaining, bulking",
-            price: "$3/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://amzn.to/3Wl18B2",
-            articleLink: null
-        },
-        {
-            rank: 3,
-            brand: "Momentous",
-            fullName: "Momentous Whey Protein Isolate",
-            leadLevel: "30% of CR&rsquo;s level of concern",
-            maxServings: "3.3 per day",
-            guidance: "Better for daily consumption",
-            type: "Whey isolate (NSF Certified)",
-            bestFor: "Athletes, drug-tested sports",
-            price: "$2.50/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://link.amazon/B0egYTAuw",
-            articleLink: "blog/momentous-protein-safety-analysis.html"
-        },
-        {
-            rank: 4,
-            brand: "BSN",
-            fullName: "BSN Syntha-6 Protein Powder",
-            leadLevel: "46% of CR&rsquo;s level of concern",
-            maxServings: "2 per day",
-            guidance: "Better for daily consumption",
-            type: "Multi-source whey blend",
-            bestFor: "Taste, post-workout recovery",
-            price: "$1.50/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://www.amazon.com/dp/B000GP0NSI?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B000GP0NSI_1783571976691",
-            articleLink: "blog/bsn-syntha-6-safety-analysis.html"
-        },
-        {
-            rank: 5,
-            brand: "Optimum Nutrition",
-            fullName: "Optimum Nutrition Gold Standard 100% Whey",
-            leadLevel: "56% of CR&rsquo;s level of concern",
-            maxServings: "1.75 per day",
-            guidance: "Better for daily consumption",
-            type: "Whey blend",
-            bestFor: "Best value, most popular",
-            price: "$0.75/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://www.amazon.com/dp/B0015R3AH2?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0015R3AH2_1784355663862",
-            articleLink: null
-        },
-        {
-            rank: 6,
-            brand: "Transparent Labs",
-            fullName: "Transparent Labs Mass Gainer",
-            leadLevel: "87% of CR&rsquo;s level of concern",
-            maxServings: "1 per day",
-            guidance: "Better for daily consumption",
-            type: "Whey-based mass gainer",
-            bestFor: "Clean bulking, transparency",
-            price: "$3.50/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://amzn.to/49hvX0U",
-            articleLink: null
-        },
-        {
-            rank: 7,
-            brand: "OWYN",
-            fullName: "OWYN Pro Elite High Protein Shake",
-            leadLevel: "88% of CR&rsquo;s level of concern",
-            maxServings: "1 per day",
-            guidance: "Better for daily consumption",
-            type: "Plant-based (pea protein)",
-            bestFor: "Vegans - ONLY safe plant option",
-            price: "$3/serving",
-            source: "Consumer Reports",
-            amazonLink: "https://www.amazon.com/dp/B0764GPB51?ref=t_ac_spc_accepted_tile&linkCode=tr1&tag=beardednotary-20&linkId=B0764GPB51_1783571931329",
-            articleLink: null
-        },
-        // CLEAN LABEL PROJECT - CLEAN SIXTEEN (Not CR tested but verified safe)
-        {
-            rank: null,
-            brand: "Body Fortress",
-            fullName: "Body Fortress Super Advanced Whey Protein",
-            leadLevel: "Below detection limits",
-            maxServings: "No limit",
-            guidance: "Clean Label certified",
-            type: "Whey concentrate",
-            bestFor: "Budget option, widely available",
-            price: "$0.67/serving",
-            source: "Clean Label Project",
-            amazonLink: "https://amzn.to/42WDFd4",
-            articleLink: null
-        },
-        {
-            rank: null,
-            brand: "Isopure",
-            fullName: "Isopure Zero Carb Protein Powder",
-            leadLevel: "Below detection limits",
-            maxServings: "No limit",
-            guidance: "Clean Label certified",
-            type: "Whey isolate",
-            bestFor: "Low-carb, keto diets",
-            price: "$1.50/serving",
-            source: "Clean Label Project",
-            amazonLink: "https://amzn.to/4njLNLQ",
-            articleLink: null
-        },
-        // CONSUMER REPORTS - MODERATE (Rank 8-19)
-        {
-            rank: 12,
-            brand: "Orgain",
-            fullName: "Orgain Organic Plant-Based Protein",
-            leadLevel: "143% of CR&rsquo;s level of concern",
-            maxServings: "4.75 per week",
-            guidance: "Okay occasionally",
-            type: "Plant-based",
-            bestFor: "Occasional use only",
-            price: "$2/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        {
-            rank: 16,
-            brand: "Vega",
-            fullName: "Vega Premium Sport Plant-Based Protein",
-            leadLevel: "185% of CR&rsquo;s level of concern",
-            maxServings: "3.75 per week",
-            guidance: "Okay occasionally",
-            type: "Plant-based",
-            bestFor: "Occasional use only",
-            price: "$2.50/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        {
-            rank: 9,
-            brand: "Muscle Milk",
-            fullName: "Muscle Milk Pro Advanced Nutrition",
-            leadLevel: "128% of CR&rsquo;s level of concern",
-            maxServings: "5.5 per week",
-            guidance: "Okay occasionally",
-            type: "RTD shake",
-            bestFor: "Occasional use only",
-            price: "$2/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        {
-            rank: 10,
-            brand: "Ensure",
-            fullName: "Ensure Plant-Based Protein Shake",
-            leadLevel: "132% of CR&rsquo;s level of concern",
-            maxServings: "5 per week",
-            guidance: "Okay occasionally",
-            type: "Plant-based RTD",
-            bestFor: "Occasional use only",
-            price: "$2/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        // HIGH RISK (Rank 20-21)
-        {
-            rank: 20,
-            brand: "Momentous Plant",
-            fullName: "Momentous 100% Plant Protein",
-            leadLevel: "476% of CR&rsquo;s level of concern",
-            maxServings: "1½ per week",
-            guidance: "Limit to once per week",
-            type: "Plant-based",
-            bestFor: "Not recommended",
-            price: "$2.50/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        {
-            rank: 21,
-            brand: "Garden of Life",
-            fullName: "Garden of Life Sport Organic Plant-Based",
-            leadLevel: "564% of CR&rsquo;s level of concern",
-            maxServings: "1¼ per week",
-            guidance: "Limit to once per week",
-            type: "Plant-based",
-            bestFor: "Not recommended",
-            price: "$2.50/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: null
-        },
-        // WORST (Rank 22-23)
-        {
-            rank: 22,
-            brand: "Huel",
-            fullName: "Huel Black Edition",
-            leadLevel: "1,288% of CR&rsquo;s level of concern (6.3 µg)",
-            maxServings: "0 per week",
-            guidance: "AVOID",
-            type: "Plant-based meal replacement",
-            bestFor: "Do not use",
-            price: "$3/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: "blog/huel-black-edition-lead-content.html"
-        },
-        {
-            rank: 23,
-            brand: "Naked Nutrition",
-            fullName: "Naked Nutrition Vegan Mass Gainer",
-            leadLevel: "1,572% of CR&rsquo;s level of concern (7.7 µg)",
-            maxServings: "0 per week",
-            guidance: "AVOID",
-            type: "Plant-based mass gainer",
-            bestFor: "Do not use",
-            price: "$2.50/serving",
-            source: "Consumer Reports",
-            amazonLink: null,
-            articleLink: "blog/naked-nutrition-vegan-mass-gainer-lead.html"
-        }
+        // Consumer Reports, October 2025, lowest to highest
+        { src: "cr25", rank: 1, brand: "MuscleTech", name: "MuscleTech 100% Mass Gainer", flavor: "Vanilla Milkshake", pct: 0, limit: "No limit", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/3IZsKsr", article: "blog/muscletech-mass-gainer-safety.html" },
+        { src: "cr25", rank: 2, brand: "Dymatize", name: "Dymatize Super Mass Gainer", flavor: "Gourmet Vanilla", pct: 25, limit: "4 a day", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/3Wl18B2", article: "blog/dymatize-iso-100-safety-analysis.html", terms: ["super mass", "mass gainer", "smg"] },
+        { src: "cr25", rank: 3, brand: "Momentous", name: "Momentous Whey Protein Isolate", flavor: "Vanilla", pct: 30, limit: "3.33 a day", tier: "daily", base: "dairy", bestFor: "Athletes (NSF Certified for Sport)", price: 2.50, amazon: "https://link.amazon/B0egYTAuw", article: "blog/momentous-protein-safety-analysis.html", terms: ["whey"] },
+        { src: "cr25", rank: 4, brand: "BSN", name: "BSN Syntha-6", flavor: "Vanilla Ice Cream", pct: 46, limit: "2 a day", tier: "daily", base: "dairy", bestFor: "Taste, post-workout", price: 1.50, amazon: LINKS.bsn, article: "blog/bsn-syntha-6-safety-analysis.html" },
+        { src: "cr25", rank: 5, brand: "Optimum Nutrition", name: "Optimum Nutrition Gold Standard 100% Whey (powder)", flavor: "Chocolate", pct: 56, limit: "1.75 a day", tier: "daily", base: "dairy", bestFor: "Everyday whey at a low price", price: 0.75, amazon: LINKS.on, article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["whey", "powder"] },
+        { src: "cr25", rank: 6, brand: "Transparent Labs", name: "Transparent Labs Mass Gainer", flavor: "Sweet Vanilla", pct: 87, limit: "1 a day", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/49hvX0U", article: "blog/transparent-labs-whey-protein-lead-testing-safety-2026.html" },
+        { src: "cr25", rank: 7, brand: "OWYN", name: "OWYN Pro Elite High Protein Shake", flavor: "Chocolate", pct: 88, limit: "1 a day", tier: "daily", base: "plant", bestFor: "Plant-based, ready to drink", price: null, amazon: LINKS.owyn, article: "blog/owyn-pro-elite-protein-powder-safety-only-safe-plant-protein-2025.html" },
+        { src: "cr25", rank: 8, brand: "KOS", name: "KOS Organic Superfood Plant Protein", flavor: "Vanilla", pct: 112, limit: "6.25 a week", tier: "occasional", base: "plant", article: LIST },
+        { src: "cr25", rank: 9, brand: "Muscle Milk", name: "Muscle Milk Pro Advanced Nutrition Protein Shake", flavor: "Chocolate", pct: 128, limit: "5.5 a week", tier: "occasional", base: "dairy", article: "blog/muscle-milk-lead-testing-safety-analysis-2025.html" },
+        { src: "cr25", rank: 10, brand: "Ensure", name: "Ensure Plant-Based Protein Nutrition Shake", flavor: "Chocolate", pct: 132, limit: "5.33 a week", tier: "occasional", base: "plant", article: "blog/ensure-protein-shakes-safety-lead-testing-2025.html" },
+        { src: "cr25", rank: 11, brand: "PlantFusion", name: "PlantFusion Complete Protein", flavor: "Creamy Vanilla Bean", pct: 140, limit: "5 a week", tier: "occasional", base: "plant", article: LIST },
+        { src: "cr25", rank: 12, brand: "Orgain", name: "Orgain Organic Plant-Based Protein Powder", flavor: "Vanilla Bean", pct: 143, limit: "4.75 a week", tier: "occasional", base: "plant", article: "blog/costco-orgain-protein-powder-lawsuit-heavy-metals-2026.html" },
+        { src: "cr25", rank: 13, brand: "Equip Foods", name: "Equip Foods Prime Protein", flavor: "Chocolate", pct: 144, limit: "4.75 a week", tier: "occasional", base: "beef", article: LIST },
+        { src: "cr25", rank: 14, brand: "Optimum Nutrition", name: "Optimum Nutrition Gold Standard Protein Shake (ready to drink)", flavor: "Chocolate", pct: 150, limit: "4.67 a week", tier: "occasional", base: "dairy", article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["shake", "rtd", "ready to drink"] },
+        { src: "cr25", rank: 15, brand: "Quest", name: "Quest Protein Shake", flavor: "Chocolate", pct: 161, limit: "4.33 a week", tier: "occasional", base: "dairy", article: "blog/quest-protein-shake-lawsuit-lead-prop65-2026.html" },
+        { src: "cr25", rank: 16, brand: "Vega", name: "Vega Premium Sport Plant-Based Protein", flavor: "Chocolate", pct: 185, limit: "3.75 a week", tier: "occasional", base: "plant", article: "blog/vega-vs-orgain-protein-powder-lead-testing-2025.html" },
+        { src: "cr25", rank: 17, brand: "Jocko Fuel", name: "Jocko Fuel Mölk Protein Shake", flavor: "Chocolate", pct: 199, limit: "3.5 a week", tier: "occasional", base: "dairy", article: "blog/jocko-protein-lawsuit-lead-contamination-2026.html" },
+        { src: "cr25", rank: 18, brand: "Optimum Nutrition", name: "Optimum Nutrition Serious Mass", flavor: "Vanilla", pct: 202, metal: "inorganic arsenic", limit: "3.5 a week", tier: "occasional", base: "dairy", article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["serious mass", "mass gainer", "serious"] },
+        { src: "cr25", rank: 19, brand: "MuscleMeds", name: "MuscleMeds Carnivor Mass", flavor: "Chocolate Peanut Butter", pct: 247, limit: "2.75 a week", tier: "occasional", base: "beef", article: LIST },
+        { src: "cr25", rank: 20, brand: "Momentous", name: "Momentous 100% Plant Protein (discontinued version)", flavor: "Chocolate", pct: 476, limit: "1.5 a week", tier: "weekly", base: "plant", article: "blog/momentous-protein-safety-analysis.html", terms: ["plant", "vegan"] },
+        { src: "cr25", rank: 21, brand: "Garden of Life", name: "Garden of Life Sport Organic Plant-Based Protein", flavor: "Vanilla", pct: 564, limit: "1.25 a week", tier: "weekly", base: "plant", article: "blog/garden-of-life-lawsuit-lead-contamination-class-action-2025.html", terms: ["plant", "sport", "organic", "vegan"] },
+        { src: "cr25", rank: 22, brand: "Huel", name: "Huel Black Edition", flavor: "Chocolate", pct: 1288, limit: "0 (don't use)", tier: "avoid", base: "plant", article: "blog/huel-black-edition-lead-content.html" },
+        { src: "cr25", rank: 23, brand: "Naked Nutrition", name: "Naked Nutrition Vegan Mass Gainer", flavor: "Vanilla", pct: 1572, limit: "0 (don't use)", tier: "avoid", base: "plant", article: "blog/naked-nutrition-vegan-mass-gainer-lead.html" },
+
+        // Consumer Reports, January 2026 (a separate round, powders only)
+        { src: "cr26", brand: "Clean Simple Eats", name: "Clean Simple Eats Protein Powder", flavor: "Chocolate Brownie Batter", pct: 42, limit: "2.33 a day", tier: "daily", base: "dairy", bestFor: "Everyday whey", price: null, amazon: null, article: JAN },
+        { src: "cr26", brand: "Equate", name: "Equate Whey Protein Powder (Walmart)", flavor: "Rich Chocolate", pct: 55, limit: "1.75 a day", tier: "daily", base: "dairy", bestFor: "Store-brand whey", price: null, amazon: null, article: JAN },
+        { src: "cr26", brand: "Premier Protein", name: "Premier Protein Powder", flavor: "Chocolate Milkshake", pct: 77, limit: "1.33 a day", tier: "daily", base: "dairy", bestFor: "Everyday whey", price: null, amazon: LINKS.premier, article: "blog/premier-protein-lead-testing.html", note: "Consumer Reports tested the powder, not Premier's ready-to-drink shakes. No independent lead result has been published for the shakes." },
+        { src: "cr26", brand: "Truvani", name: "Truvani Plant-Based Protein", flavor: "Chocolate", pct: 93, limit: "1 a day", tier: "daily", base: "plant", bestFor: "Plant-based powder", price: null, amazon: LINKS.truvani, article: "blog/truvani-protein-lead-testing-results-2026.html" },
+        { src: "cr26", brand: "Ritual", name: "Ritual Essential Protein Daily Shake (powder)", flavor: "Chocolate", pct: 107, limit: "6.5 a week", tier: "occasional", base: "plant", article: JAN, terms: ["daily shake"] },
+
+        // Clean Label Project, Clean Sixteen
+        { src: "clp", brand: "Body Fortress", name: "Body Fortress Super Advanced Whey", flavor: "Vanilla", base: "dairy", bestFor: "Lowest price per serving here", price: 0.67, amazon: "https://amzn.to/42WDFd4", article: "blog/body-fortress-protein-powder-lead-testing-budget-clean-2025.html" },
+        { src: "clp", brand: "Isopure", name: "Isopure Zero Carb", flavor: "Unflavored", base: "dairy", bestFor: "Low-carb, keto", price: 1.50, amazon: "https://amzn.to/4njLNLQ", article: "blog/isopure-protein-powder-lead-testing-safety-2025.html" },
+        { src: "clp", brand: "Optimum Nutrition", name: "Optimum Nutrition Gold Standard 100% Whey (powder)", flavor: "Vanilla Ice Cream", base: "dairy", article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["whey", "powder"] },
+        { src: "clp", brand: "Dymatize", name: "Dymatize ISO100", flavor: "Gourmet Vanilla", base: "dairy", article: "blog/dymatize-iso-100-safety-analysis.html", terms: ["iso", "iso100"] },
+        { src: "clp", brand: "Premier Protein", name: "Premier Protein 100% Whey Powder", flavor: "Vanilla Milkshake", base: "dairy", article: "blog/premier-protein-lead-testing.html" },
+        { src: "clp", brand: "Garden of Life", name: "Garden of Life Certified Grass Fed Whey", flavor: "Vanilla", base: "dairy", article: null, terms: ["whey", "grass fed"] },
+        { src: "clp", brand: "RYSE", name: "RYSE Loaded Protein", flavor: "Jet-Puffed Marshmallow", base: "dairy", article: "blog/ryse-protein-powder-lead-testing-2025.html" },
+        { src: "clp", brand: "Ritual", name: "Ritual Essential Protein Pregnancy & Postpartum", flavor: null, base: "plant", article: null, terms: ["pregnancy", "postpartum"] },
+        { src: "clp", brand: "BulkSupplements", name: "BulkSupplements Whey Protein Isolate", flavor: null, base: "dairy", article: null },
+        { src: "clp", brand: "GNC", name: "GNC Pro Performance 100% Whey", flavor: "Banana Cream", base: "dairy", article: null },
+        { src: "clp", brand: "Cellucor", name: "Cellucor Whey Sport", flavor: "Vanilla", base: "dairy", article: null },
+        { src: "clp", brand: "Nutrabox", name: "Nutrabox 100% Whey", flavor: "Mango", base: "dairy", article: null },
+        { src: "clp", brand: "Puori", name: "Puori PW1", flavor: "Bourbon Vanilla", base: "dairy", article: null },
+        { src: "clp", brand: "Vital Proteins", name: "Vital Proteins Collagen Peptides", flavor: "Unflavored", base: "beef", article: null },
+        { src: "clp", brand: "Wellbeing Nutrition", name: "Wellbeing Nutrition Whey Protein Isolate", flavor: "Unflavored", base: "dairy", article: null },
+        { src: "clp", brand: "Wicked Protein", name: "Wicked Protein Clear Whey Isolate", flavor: "Cherry Limeade", base: "dairy", article: null }
     ];
+
+    // Words that identify a brand. Matched as whole words, so "on" never matches inside "Nutrition" or "Edition".
+    const BRAND_NAMES = {
+        "MuscleTech": ["muscletech", "muscle tech"],
+        "Dymatize": ["dymatize", "iso100", "iso 100", "super mass gainer"],
+        "Momentous": ["momentous"],
+        "BSN": ["bsn", "syntha 6", "syntha6", "syntha"],
+        "Optimum Nutrition": ["optimum nutrition", "optimum", "gold standard", "serious mass", "on whey", "on protein"],
+        "Transparent Labs": ["transparent labs", "transparent"],
+        "OWYN": ["owyn"],
+        "KOS": ["kos"],
+        "Muscle Milk": ["muscle milk", "musclemilk"],
+        "Ensure": ["ensure"],
+        "PlantFusion": ["plantfusion", "plant fusion"],
+        "Orgain": ["orgain"],
+        "Equip Foods": ["equip"],
+        "Quest": ["quest"],
+        "Vega": ["vega"],
+        "Jocko Fuel": ["jocko", "molk"],
+        "MuscleMeds": ["musclemeds", "muscle meds", "carnivor"],
+        "Garden of Life": ["garden of life", "garden", "gol"],
+        "Huel": ["huel"],
+        "Naked Nutrition": ["naked nutrition", "naked"],
+        "Clean Simple Eats": ["clean simple eats"],
+        "Equate": ["equate"],
+        "Premier Protein": ["premier protein", "premier"],
+        "Truvani": ["truvani"],
+        "Ritual": ["ritual"],
+        "Body Fortress": ["body fortress", "bodyfortress"],
+        "Isopure": ["isopure"],
+        "RYSE": ["ryse"],
+        "BulkSupplements": ["bulksupplements", "bulk supplements"],
+        "GNC": ["gnc"],
+        "Cellucor": ["cellucor"],
+        "Nutrabox": ["nutrabox"],
+        "Puori": ["puori"],
+        "Vital Proteins": ["vital proteins"],
+        "Wellbeing Nutrition": ["wellbeing nutrition", "wellbeing"],
+        "Wicked Protein": ["wicked protein", "wicked"]
+    };
+
+    // Brands in the quiz menu with no published result: display name and our page about them
+    const NO_RESULT = {
+        "ghost": { label: "Ghost", article: "blog/ghost-protein-powder-lead-testing-2025.html" },
+        "ascent": { label: "Ascent", article: "blog/ascent-protein-powder-lead-testing-safety-2025.html" },
+        "myprotein": { label: "MyProtein", article: "blog/myprotein-impact-whey-lead-testing-safety-2026.html" },
+        "fairlife": { label: "Fairlife", article: "blog/fairlife-protein-shakes-safety-lead-testing-2025.html" },
+        "boost": { label: "Boost", article: "blog/boost-protein-shakes-safety-lead-testing-2025.html" }
+    };
+
+    const TIERS = {
+        daily: { badge: "CR: better for daily use", cls: "rank-safe", color: "safe" },
+        occasional: { badge: "CR: okay occasionally", cls: "rank-moderate", color: "moderate" },
+        weekly: { badge: "CR: about once a week", cls: "rank-bad", color: "bad" },
+        avoid: { badge: "CR: avoid", cls: "rank-bad", color: "bad" },
+        clp: { badge: "CLP Clean Sixteen", cls: "rank-safe", color: "safe" }
+    };
+    const tierOf = p => p.src === "clp" ? "clp" : p.tier;
+
+    function normalize(text) {
+        return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, " ").trim();
+    }
+    const hasWords = (input, words) => (" " + input + " ").includes(" " + words + " ");
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // Returns { brand, products }, or null when we have no published result
+    function findResults(rawInput) {
+        const input = normalize(rawInput);
+        if (!input) return null;
+        let brand = input === "on" ? "Optimum Nutrition" : null;
+        let best = 0;
+        if (!brand) {
+            for (const [name, words] of Object.entries(BRAND_NAMES)) {
+                for (const w of words) {
+                    if (hasWords(input, w) && w.length > best) { brand = name; best = w.length; }
+                }
+            }
+        }
+        if (!brand) return null;
+        const all = proteinProducts.filter(p => p.brand === brand);
+        const narrowed = all.filter(p => p.terms && p.terms.some(t => hasWords(input, t)));
+        return { brand, products: narrowed.length ? narrowed : all };
+    }
+
+    function resultText(p) {
+        if (p.src === "clp") return "Not detected";
+        if (p.pct === 0) return "Not detected";
+        const pct = p.pct.toLocaleString("en-US") + "%";
+        return p.metal ? `${pct} for ${p.metal}` : pct;
+    }
+    function sourceText(p) {
+        if (p.src === "cr25") return "Consumer Reports, October 2025";
+        if (p.src === "cr26") return "Consumer Reports, January 2026";
+        return "Clean Label Project, Clean Sixteen";
+    }
 
     // Get quiz data from sessionStorage
     const quizData = JSON.parse(sessionStorage.getItem('quizAnswers'));
@@ -733,283 +651,218 @@ text-decoration: underline;
     }
 
     function generateResults() {
-    // 1. Clean the input: lowercase, remove special characters/extra spaces
-    const userInput = quizData.currentBrandName.toLowerCase().trim().replace(/[^a-z0-9\s]/g, '');
-    
-    let matchedProduct = null;
-
-    // 2. Define "Fuzzy" shorthand mappings
-    const shorthand = {
-        'on': 'optimum nutrition',
-        'gold standard': 'optimum nutrition',
-        'garden': 'garden of life',
-        'gol': 'garden of life',
-        'naked': 'naked nutrition',
-        'transparent': 'transparent labs',
-        'muscletech': 'muscletech',
-        'dymatize': 'dymatize',
-        'isopure': 'isopure'
-    };
-
-    // 3. Check for shorthand matches first
-    let searchName = userInput;
-    for (const [short, full] of Object.entries(shorthand)) {
-        if (userInput === short || userInput.includes(short)) {
-            searchName = full;
-            break;
-        }
-    }
-
-    // 4. Perform the Search
-    // We look for the "best" match by checking Brand Name and Full Name
-    matchedProduct = proteinProducts.find(product => {
-        const brand = product.brand.toLowerCase();
-        const fullName = product.fullName.toLowerCase();
-        
-        return searchName.includes(brand) || 
-               brand.includes(searchName) || 
-               searchName.includes(fullName);
-    });
-
-    // 5. Special Case: Plant vs Whey logic
-    // If they typed "Momentous", ensure we pick the right one based on their quiz answer
-    if (searchName.includes('momentous')) {
-        const isPlant = quizData.proteinSource === 'plant' || userInput.includes('plant');
-        matchedProduct = proteinProducts.find(p => 
-            p.brand === (isPlant ? 'Momentous Plant' : 'Momentous')
-        );
-    }
-
-    // 6. Display the result
-    if (matchedProduct) {
-        displayKnownBrand(matchedProduct);
-    } else {
-        displayUnknownBrand(quizData.currentBrandName);
-    }
-}
-
-    function displayKnownBrand(product) {
-        const summary = document.getElementById('result-summary');
-        const brandResult = document.getElementById('brand-result');
-        
-        // Set summary based on safety
-        if (product.rank && product.rank <= 7) {
-            summary.innerHTML = `<span style="color: #2ecc71; font-weight: 600;">✅ Good news!</span> ${product.brand} is one of the safer options tested.`;
-        } else if (!product.rank && product.source === 'Clean Label Project') {
-            summary.innerHTML = `<span style="color: #2ecc71; font-weight: 600;">✅ Good news!</span> ${product.brand} is Clean Label Project certified as safe.`;
-        } else if (product.rank && product.rank <= 19) {
-            summary.innerHTML = `<span style="color: #f39c12; font-weight: 600;">⚠️ Use with caution.</span> ${product.brand} has elevated heavy metal levels.`;
+        const found = findResults(quizData.currentBrandName);
+        if (found) {
+            displayResults(found);
         } else {
-            summary.innerHTML = `<span style="color: #e74c3c; font-weight: 600;">🚫 Important warning.</span> ${product.brand} has dangerous contamination levels.`;
+            displayNoResult(quizData.currentBrandName);
         }
-        
-        // Build result card
-        const rankBadgeClass = product.rank && product.rank <= 7 ? 'rank-safe' : 
-                               product.rank && product.rank <= 19 ? 'rank-moderate' : 
-                               product.rank ? 'rank-bad' : 'rank-safe';
-        
-        const rankText = product.rank ? `Rank: #${product.rank} of 23` : 'Clean Label Certified';
-        
-        brandResult.innerHTML = `
+    }
+
+    function displayResults(found) {
+        const { brand, products } = found;
+        const summary = document.getElementById('result-summary');
+        const tiers = products.map(tierOf);
+
+        if (products.length > 1) {
+            summary.innerHTML = `We found ${products.length} published results for ${brand}. <strong>They aren't the same, so match yours by product and flavor.</strong>`;
+        } else {
+            const p = products[0];
+            const verdict = {
+                daily: `Consumer Reports put it in its "better for daily consumption" tier.`,
+                occasional: `⚠️ It measured above Consumer Reports' level of concern.`,
+                weekly: `⚠️ Consumer Reports says to limit it to about once a week.`,
+                avoid: `🚫 Consumer Reports advises against using it.`,
+                clp: `It's on Clean Label Project's Clean Sixteen list.`
+            }[tiers[0]];
+            summary.innerHTML = `We found a published result for ${p.name}${p.flavor ? ", " + p.flavor : ""}. ${verdict}`;
+        }
+
+        document.getElementById('brand-result').innerHTML = products.map(productCard).join('<hr style="border: none; border-top: 1px solid #e0e0e0; margin: 35px 0;">');
+        generateRecommendations(brand);
+        generateActionSteps(products);
+    }
+
+    function productCard(p) {
+        const tier = TIERS[tierOf(p)];
+        const isClp = p.src === "clp";
+        const resultLabel = isClp ? "Lead, cadmium, mercury, arsenic" : p.pct === 0 ? "Lead" : p.metal ? "Share of CR's level of concern" : "Lead (share of CR's level of concern)";
+        return `
             <div class="brand-header">
-                <h2>${product.fullName}</h2>
-                <div class="rank-badge ${rankBadgeClass}">${rankText}</div>
+                <h2>${p.name}</h2>
+                <div class="rank-badge ${tier.cls}">${tier.badge}</div>
             </div>
-            
+
             <div class="safety-grid">
                 <div class="safety-stat">
-                    <div class="safety-stat-label">Lead Level</div>
-                    <div class="safety-stat-value ${product.rank && product.rank <= 7 ? 'safe' : product.rank && product.rank <= 19 ? 'moderate' : product.rank ? 'bad' : 'safe'}">
-                        ${product.leadLevel}
-                    </div>
+                    <div class="safety-stat-label">${resultLabel}</div>
+                    <div class="safety-stat-value ${tier.color}">${resultText(p)}</div>
                 </div>
                 <div class="safety-stat">
-                    <div class="safety-stat-label">Max Servings</div>
-                    <div class="safety-stat-value">${product.maxServings}</div>
+                    <div class="safety-stat-label">Serving limit</div>
+                    <div class="safety-stat-value">${isClp ? "None published" : p.limit}</div>
                 </div>
                 <div class="safety-stat">
-                    <div class="safety-stat-label">CR Guidance</div>
-                    <div class="safety-stat-value">${product.guidance}</div>
+                    <div class="safety-stat-label">Flavor tested</div>
+                    <div class="safety-stat-value">${p.flavor || "See CLP's list"}</div>
                 </div>
                 <div class="safety-stat">
-                    <div class="safety-stat-label">Best For</div>
-                    <div class="safety-stat-value">${product.bestFor}</div>
+                    <div class="safety-stat-label">Source</div>
+                    <div class="safety-stat-value" style="font-size: 16px;">${sourceText(p)}${p.rank ? `<br>#${p.rank} of 23` : ""}</div>
                 </div>
             </div>
-            
-            ${product.articleLink ? `
-                <a href="${product.articleLink}" class="article-link">
-                    Read Full ${product.brand} Analysis →
-                </a>
-            ` : ''}
+
+            <p style="color: #555; line-height: 1.6;">This result covers only this product and flavor. If yours is different, it doesn't tell you how much lead is in it.${p.note ? " " + p.note : ""}</p>
+
+            ${p.article ? `<a href="${p.article}" class="article-link">${p.article === LIST ? "See the full Consumer Reports list" : "Read more about this result"} →</a>` : ''}
         `;
-        
-        // Generate recommendations
-        generateRecommendations(product);
-        
-        // Generate action steps
-        generateActionSteps(product);
     }
 
-    function displayUnknownBrand(brandName) {
-        const summary = document.getElementById('result-summary');
-        const brandResult = document.getElementById('brand-result');
-        
-        summary.innerHTML = `<span style="color: #f39c12; font-weight: 600;">⚠️ Brand not tested.</span> ${brandName} was not included in Consumer Reports or Clean Label Project testing.`;
-        
-        brandResult.innerHTML = `
-            <div class="brand-header">
-                <h2>${brandName}</h2>
-                <div class="rank-badge rank-moderate">Not Tested</div>
-            </div>
-            
-            <div class="warning-box">
-                <h3>⚠️ This Brand Has Not Been Independently Verified</h3>
-                <p><strong>Without third-party testing, we cannot verify the safety of this product.</strong> Many untested brands may have contamination similar to or worse than products that failed Consumer Reports testing.</p>
-                
-                <p style="margin-top: 20px;"><strong>What to look for if you want to keep using this brand:</strong></p>
-                <ul style="margin-left: 20px; line-height: 1.8;">
-                    <li><strong>NSF Certified for Sport</strong> - Tests every batch for heavy metals</li>
-                    <li><strong>Clean Label Project certification</strong> - Independent contamination testing</li>
-                    <li><strong>Informed Choice</strong> - Batch testing program</li>
-                </ul>
-                
-                <p style="margin-top: 20px;"><strong>Our recommendation:</strong> Switch to a verified-safe option below. Don't gamble with unverified products when tested alternatives exist.</p>
+    function displayNoResult(rawName) {
+        const known = NO_RESULT[normalize(rawName)];
+        const label = known ? known.label : String(rawName || "").trim();
+        const shown = escapeHtml(label || "your brand");
 
-                <a href="brand-database.html?q=${encodeURIComponent(brandName)}" class="cta-button" style="display: inline-block; margin-top: 15px;">Search "${brandName}" in the Full Brand Database →</a>
+        document.getElementById('result-summary').innerHTML = `We don't have a published lead result for ${shown}.`;
+
+        document.getElementById('brand-result').innerHTML = `
+            <div class="brand-header">
+                <h2>${shown}</h2>
+                <div class="rank-badge rank-moderate">No published result</div>
+            </div>
+
+            <div class="warning-box">
+                <h3>What this means</h3>
+                <p>${shown} isn't in Consumer Reports' October 2025 or January 2026 results, or on Clean Label Project's Clean Sixteen list. That doesn't mean it's high in lead. It means we can't tell you.</p>
+
+                <p style="margin-top: 20px;"><strong>What a label can tell you:</strong></p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>NSF Certified for Sport:</strong> each lot is tested for banned substances, and contaminants such as heavy metals are part of certification. NSF's limits aren't the same as Consumer Reports' level of concern.</li>
+                    <li><strong>Informed Choice or Informed Sport:</strong> tests for substances banned in sport. It isn't a heavy metal result.</li>
+                    <li><strong>A certificate of analysis (COA):</strong> useful if it shows lead for your lot number, in micrograms per serving.</li>
+                </ul>
+
+                ${known ? `<p style="margin-top: 20px;"><a href="${known.article}" class="article-link" style="margin-top: 0;">Read what we know about ${shown} →</a></p>` : ''}
+                <a href="brand-database.html?q=${encodeURIComponent(label)}" class="cta-button" style="display: inline-block; margin-top: 15px;">Search "${shown}" in the Full Brand Database →</a>
             </div>
         `;
 
-        // Show all safe alternatives
         generateRecommendations(null);
         generateActionSteps(null);
     }
 
-    function generateRecommendations(currentProduct) {
-        const recsDiv = document.getElementById('recommendations');
-        
-        // Get safe products (CR ranks 1-7 + Clean Label certified)
-        let safeProducts = proteinProducts.filter(p => 
-            (p.rank && p.rank <= 7) || 
-            (p.source === 'Clean Label Project')
-        );
-        
-        // Filter based on user preferences
+    function generateRecommendations(currentBrand) {
+        // Products CR cleared for daily use, plus Clean Sixteen products we link to
+        let picks = proteinProducts.filter(p => p.src === "clp" ? p.amazon : p.tier === "daily");
+
         if (quizData.proteinSource === 'plant') {
-            // Only show OWYN for plant-based
-            safeProducts = safeProducts.filter(p => p.brand === 'OWYN');
+            picks = picks.filter(p => p.base === 'plant');
         } else if (quizData.proteinSource === 'whey') {
-            // Exclude plant-based
-            safeProducts = safeProducts.filter(p => p.brand !== 'OWYN');
+            picks = picks.filter(p => p.base === 'dairy');
         }
-        
-        // If they want mass gainer, prioritize those
+        if (currentBrand) {
+            picks = picks.filter(p => p.brand !== currentBrand);
+        }
+        const isGainer = p => p.name.includes('Mass');
         if (quizData.primaryUse === 'muscle') {
-            const massGainers = safeProducts.filter(p => p.fullName.includes('Mass'));
-            const others = safeProducts.filter(p => !p.fullName.includes('Mass'));
-            safeProducts = [...massGainers, ...others];
+            picks = [...picks.filter(isGainer), ...picks.filter(p => !isGainer(p))];
         }
-        
-        // If they want budget, sort by price
-        if (quizData.budget === 'budget' || quizData.concern === 'switch') {
-            safeProducts.sort((a, b) => {
-                const priceA = parseFloat(a.price.replace(/[^0-9.]/g, ''));
-                const priceB = parseFloat(b.price.replace(/[^0-9.]/g, ''));
-                return priceA - priceB;
-            });
+        if (quizData.budget === 'under-1' || quizData.concern === 'switch') {
+            const cost = p => p.price == null ? Infinity : p.price;
+            picks.sort((a, b) => cost(a) === cost(b) ? 0 : cost(a) - cost(b));
         }
-        
-        // If current product is in list, exclude it
-        if (currentProduct) {
-            safeProducts = safeProducts.filter(p => p.brand !== currentProduct.brand);
-        }
-        
-        // Take top 5-6 recommendations
-        const recommendations = safeProducts.slice(0, 6);
-        
-        recsDiv.innerHTML = recommendations.map(product => `
+
+        document.getElementById('recommendations').innerHTML = picks.slice(0, 6).map(p => `
             <div class="rec-card">
                 <div class="rec-header">
-                    <h3>${product.fullName}</h3>
-                    ${product.rank ? 
-                        `<span class="rec-rank">#${product.rank}</span>` : 
-                        `<span class="rec-rank">CLP</span>`
-                    }
+                    <h3>${p.name}</h3>
+                    <span class="rec-rank">${p.src === "clp" ? "CLP" : "CR"}</span>
                 </div>
-                
+
                 <div class="rec-details">
                     <div class="rec-detail">
                         <span class="rec-detail-label">Lead:</span>
-                        <span class="rec-detail-value" style="color: #2ecc71;">${product.leadLevel}</span>
+                        <span class="rec-detail-value">${p.src === "clp" || p.pct === 0 ? "Not detected" : p.pct + "% of CR's level of concern"}</span>
+                    </div>
+                    <div class="rec-detail">
+                        <span class="rec-detail-label">Flavor tested:</span>
+                        <span class="rec-detail-value">${p.flavor}</span>
+                    </div>
+                    <div class="rec-detail">
+                        <span class="rec-detail-label">Serving limit:</span>
+                        <span class="rec-detail-value">${p.src === "clp" ? "None published" : p.limit}</span>
                     </div>
                     <div class="rec-detail">
                         <span class="rec-detail-label">Best for:</span>
-                        <span class="rec-detail-value">${product.bestFor}</span>
+                        <span class="rec-detail-value">${p.bestFor}</span>
                     </div>
+                    ${p.price != null ? `
                     <div class="rec-detail">
                         <span class="rec-detail-label">Price:</span>
-                        <span class="rec-detail-value">${product.price}</span>
-                    </div>
+                        <span class="rec-detail-value">About $${p.price.toFixed(2)}/serving</span>
+                    </div>` : ''}
                 </div>
-                
-                ${product.amazonLink ? `
-                    <a href="${product.amazonLink}" target="_blank" rel="noopener" class="amazon-btn">
+
+                ${p.amazon ? `
+                    <a href="${p.amazon}" target="_blank" rel="noopener" class="amazon-btn">
                         View on Amazon →
                     </a>
                 ` : ''}
-                
-                ${product.articleLink ? `
-                    <a href="${product.articleLink}" class="rec-article-link">Full Analysis</a>
-                ` : ''}
+
+                ${p.article ? `<a href="${p.article}" class="rec-article-link">Full Analysis</a>` : ''}
             </div>
         `).join('');
     }
 
-    function generateActionSteps(product) {
-        const actionList = document.getElementById('action-list');
-        
-        if (!product) {
-            // Unknown brand
-            actionList.innerHTML = `
-                <li><strong>Stop using your current protein powder</strong> until you can verify its safety with third-party testing</li>
-                <li><strong>Check if your brand has certifications</strong> - Look for NSF Certified for Sport, Clean Label Project, or Informed Choice</li>
-                <li><strong>Contact the manufacturer</strong> and request a Certificate of Analysis (COA) for heavy metals testing</li>
-                <li><strong>Switch to a verified-safe option</strong> from the recommendations above</li>
-                <li><strong>Read the full report</strong> to understand why independent testing matters</li>
-            `;
-        } else if ((product.rank && product.rank <= 7) || product.source === 'Clean Label Project') {
-            // Safe product
-            actionList.innerHTML = `
-                <li><strong>Keep using ${product.brand}</strong> - It's verified safe for daily consumption</li>
-                <li><strong>Continue your current serving size</strong> - No concerns with lead accumulation</li>
-                ${product.articleLink ? `<li><strong>Read the detailed analysis</strong> to understand why it tested so well</li>` : ''}
-                <li><strong>Share this information</strong> with friends and family using contaminated brands</li>
-                <li><strong>Monitor news</strong> for any future testing updates on protein powders</li>
-            `;
-        } else if (product.rank && product.rank <= 19) {
-            // Moderate contamination
-            actionList.innerHTML = `
-                <li><strong>Limit ${product.brand} to ${product.maxServings}</strong> as recommended by Consumer Reports</li>
-                <li><strong>Strongly consider switching</strong> to a top-ranked safe alternative above</li>
-                <li><strong>Do not use daily long-term</strong> - Lead accumulates in your body over time</li>
-                <li><strong>Monitor for symptoms</strong> if you've been using daily: fatigue, brain fog, headaches, mood changes</li>
-                <li><strong>Read the full report</strong> to understand the contamination levels</li>
-            `;
-        } else {
-            // Dangerous contamination
-            actionList.innerHTML = `
-                <li><strong>STOP using ${product.brand} immediately</strong> - Lead levels are ${product.rank === 23 ? '15x' : '12x'} over safe limits</li>
-                <li><strong>Do not finish the container</strong> - Even occasional use poses serious health risks</li>
-                <li><strong>Switch to a verified-safe alternative</strong> from the recommendations above TODAY</li>
-                <li><strong>Consider getting a blood lead test</strong> if you've been using daily for 6+ months - Ask your doctor</li>
-                <li><strong>Watch for lead poisoning symptoms</strong>: chronic fatigue, brain fog, persistent headaches, irritability, difficulty concentrating</li>
-                ${product.articleLink ? `<li><strong>Read the detailed analysis</strong> to understand the full severity of contamination</li>` : ''}
-            `;
+    function generateActionSteps(products) {
+        const steps = [];
+        if (quizData.concern === 'symptoms') {
+            steps.push(`<strong>Talk to a doctor about your symptoms.</strong> Fatigue and brain fog have many causes. A blood test is how lead is checked.`);
         }
+
+        if (!products) {
+            steps.push(`<strong>Ask the brand for its lead result</strong> for your lot number, in micrograms per serving. Consumer Reports' level of concern is 0.5 micrograms a day.`);
+            steps.push(`<strong>Check what any certification covers.</strong> Most sport certifications are mainly about banned substances.`);
+            steps.push(`<strong>If you'd rather not guess,</strong> pick a product above that has a published result.`);
+        } else if (products.length > 1) {
+            steps.push(`<strong>Check your tub or bottle</strong> against the product and flavor in each result above.`);
+            steps.push(`<strong>Follow the serving limit for that product.</strong> A good result for one product doesn't carry over to another from the same brand.`);
+            if (products.some(p => p.tier === 'weekly' || p.tier === 'avoid' || p.tier === 'occasional')) {
+                steps.push(`<strong>If yours is above Consumer Reports' level of concern</strong> and you use it every day, consider switching to one from the daily tier.`);
+            }
+        } else {
+            const p = products[0];
+            const tier = tierOf(p);
+            steps.push(`<strong>Check that yours is ${p.name}${p.flavor ? " in " + p.flavor : ""}.</strong> If it's a different product or flavor from ${p.brand}, this result doesn't apply to it, and we may not have one for yours.`);
+            if (tier === 'daily') {
+                steps.push(p.limit === 'No limit'
+                    ? `<strong>Consumer Reports set no serving limit for this product.</strong> The label serving is large, so check that it fits your calorie needs.`
+                    : `<strong>Stay within Consumer Reports' limit:</strong> ${p.limit}. Food and water add to the same daily total.`);
+            } else if (tier === 'clp') {
+                steps.push(`<strong>Don't read it as unlimited.</strong> Clean Label Project doesn't publish serving limits, and "not detected" means below the lab's detection limit, not zero.`);
+            } else if (tier === 'occasional') {
+                steps.push(`<strong>Limit it to ${p.limit}.</strong> That is Consumer Reports' guidance for this product.`);
+                steps.push(`<strong>If you want a protein every day,</strong> consider one from the daily tier above.`);
+            } else if (tier === 'weekly') {
+                steps.push(`<strong>Have no more than ${p.limit}.</strong> That is Consumer Reports' guidance for this product.`);
+                steps.push(`<strong>For regular use,</strong> switch to a product with a lower result, such as the ones above.`);
+            } else {
+                steps.push(`<strong>Stop using this product.</strong> One serving had about ${(p.pct / 100).toFixed(0)} times Consumer Reports' daily level of concern for lead, and it advises against using it.`);
+                steps.push(`<strong>Don't sell it or give it away.</strong> Ask the store or the brand for a refund.`);
+                steps.push(`<strong>For regular use,</strong> switch to a product with a lower result, such as the ones above.`);
+            }
+        }
+
+        if (products && products.some(p => p.tier === 'occasional' || p.tier === 'weekly' || p.tier === 'avoid')) {
+            steps.push(`<strong>If you've used it daily for a long time and you're worried,</strong> ask your doctor about a blood lead test. Many people with raised lead have no symptoms.`);
+        }
+        steps.push(`<strong>If you're pregnant, trying to be, or choosing for a child,</strong> ask a doctor before using any protein powder. Consumer Reports' limits are based on an adult.`);
+
+        document.getElementById('action-list').innerHTML = steps.map(s => `<li>${s}</li>`).join('');
     }
 
     // Track results page view
-    if (typeof gtag !== 'undefined') {
+    if (quizData && typeof gtag !== 'undefined') {
         gtag('event', 'view_results', {
             'event_category': 'Quiz',
             'event_label': quizData.currentBrandName,
@@ -1019,9 +872,3 @@ text-decoration: underline;
 </script>
 </body>
 </html>
-
-
-
-
-
-
