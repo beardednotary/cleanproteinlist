@@ -489,13 +489,17 @@ text-decoration: underline;
     const JAN = "blog/consumer-reports-new-protein-powder-tests-january-2026.html";
     const LIST = "blog/lead-in-protein-powder-list.html";
 
+    // Momentous told CR that both of its tested products have been discontinued. They stay in the list because people
+    // may still have them, but they are never recommended.
+    const DISCONTINUED_NOTE = "Momentous told Consumer Reports this version has been discontinued. A product is still sold under the same name with a newer formula, and Consumer Reports hasn't tested it.";
+
     const proteinProducts = [
         // Consumer Reports, October 2025, lowest to highest
         { src: "cr25", rank: 1, brand: "MuscleTech", name: "MuscleTech 100% Mass Gainer", flavor: "Vanilla Milkshake", pct: 0, limit: "No limit", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/3IZsKsr", article: "blog/muscletech-mass-gainer-safety.html" },
         { src: "cr25", rank: 2, brand: "Dymatize", name: "Dymatize Super Mass Gainer", flavor: "Gourmet Vanilla", pct: 25, limit: "4 a day", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/3Wl18B2", article: "blog/dymatize-iso-100-safety-analysis.html", terms: ["super mass", "mass gainer", "smg"] },
-        { src: "cr25", rank: 3, brand: "Momentous", name: "Momentous Whey Protein Isolate", flavor: "Vanilla", pct: 30, limit: "3.33 a day", tier: "daily", base: "dairy", bestFor: "Athletes (NSF Certified for Sport)", price: 2.50, amazon: "https://link.amazon/B0egYTAuw", article: "blog/momentous-protein-safety-analysis.html", terms: ["whey"] },
+        { src: "cr25", rank: 3, brand: "Momentous", name: "Momentous Whey Protein Isolate (discontinued version)", flavor: "Vanilla", pct: 30, limit: "3.33 a day", tier: "daily", base: "dairy", discontinued: true, note: DISCONTINUED_NOTE, article: "blog/momentous-protein-safety-analysis.html", terms: ["whey"] },
         { src: "cr25", rank: 4, brand: "BSN", name: "BSN Syntha-6", flavor: "Vanilla Ice Cream", pct: 46, limit: "2 a day", tier: "daily", base: "dairy", bestFor: "Taste, post-workout", price: 1.50, amazon: LINKS.bsn, article: "blog/bsn-syntha-6-safety-analysis.html" },
-        { src: "cr25", rank: 5, brand: "Optimum Nutrition", name: "Optimum Nutrition Gold Standard 100% Whey (powder)", flavor: "Chocolate", pct: 56, limit: "1.75 a day", tier: "daily", base: "dairy", bestFor: "Everyday whey at a low price", price: 0.75, amazon: LINKS.on, article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["whey", "powder"] },
+        { src: "cr25", rank: 5, brand: "Optimum Nutrition", name: "Optimum Nutrition Gold Standard 100% Whey (powder)", flavor: "Chocolate", pct: 56, limit: "1.75 a day", tier: "daily", base: "dairy", bestFor: "Everyday whey at a low price. NSF Certified for Sport in Double Rich Chocolate and Vanilla Ice Cream", price: 0.75, amazon: LINKS.on, article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["whey", "powder"] },
         { src: "cr25", rank: 6, brand: "Transparent Labs", name: "Transparent Labs Mass Gainer", flavor: "Sweet Vanilla", pct: 87, limit: "1 a day", tier: "daily", base: "dairy", bestFor: "Bulking (mass gainer)", price: null, amazon: "https://amzn.to/49hvX0U", article: "blog/transparent-labs-whey-protein-lead-testing-safety-2026.html" },
         { src: "cr25", rank: 7, brand: "OWYN", name: "OWYN Pro Elite High Protein Shake", flavor: "Chocolate", pct: 88, limit: "1 a day", tier: "daily", base: "plant", bestFor: "Plant-based, ready to drink", price: null, amazon: LINKS.owyn, article: "blog/owyn-pro-elite-protein-powder-safety-only-safe-plant-protein-2025.html" },
         { src: "cr25", rank: 8, brand: "KOS", name: "KOS Organic Superfood Plant Protein", flavor: "Vanilla", pct: 112, limit: "6.25 a week", tier: "occasional", base: "plant", article: LIST },
@@ -510,7 +514,7 @@ text-decoration: underline;
         { src: "cr25", rank: 17, brand: "Jocko Fuel", name: "Jocko Fuel Mölk Protein Shake", flavor: "Chocolate", pct: 199, limit: "3.5 a week", tier: "occasional", base: "dairy", article: "blog/jocko-protein-lawsuit-lead-contamination-2026.html" },
         { src: "cr25", rank: 18, brand: "Optimum Nutrition", name: "Optimum Nutrition Serious Mass", flavor: "Vanilla", pct: 202, metal: "inorganic arsenic", limit: "3.5 a week", tier: "occasional", base: "dairy", article: "blog/optimum-nutrition-gold-standard-whey-lead-testing-results-2025.html", terms: ["serious mass", "mass gainer", "serious"] },
         { src: "cr25", rank: 19, brand: "MuscleMeds", name: "MuscleMeds Carnivor Mass", flavor: "Chocolate Peanut Butter", pct: 247, limit: "2.75 a week", tier: "occasional", base: "beef", article: LIST },
-        { src: "cr25", rank: 20, brand: "Momentous", name: "Momentous 100% Plant Protein (discontinued version)", flavor: "Chocolate", pct: 476, limit: "1.5 a week", tier: "weekly", base: "plant", article: "blog/momentous-protein-safety-analysis.html", terms: ["plant", "vegan"] },
+        { src: "cr25", rank: 20, brand: "Momentous", name: "Momentous 100% Plant Protein (discontinued version)", flavor: "Chocolate", pct: 476, limit: "1.5 a week", tier: "weekly", base: "plant", discontinued: true, note: DISCONTINUED_NOTE, article: "blog/momentous-protein-safety-analysis.html", terms: ["plant", "vegan"] },
         { src: "cr25", rank: 21, brand: "Garden of Life", name: "Garden of Life Sport Organic Plant-Based Protein", flavor: "Vanilla", pct: 564, limit: "1.25 a week", tier: "weekly", base: "plant", article: "blog/garden-of-life-lawsuit-lead-contamination-class-action-2025.html", terms: ["plant", "sport", "organic", "vegan"] },
         { src: "cr25", rank: 22, brand: "Huel", name: "Huel Black Edition", flavor: "Chocolate", pct: 1288, limit: "0 (don't use)", tier: "avoid", base: "plant", article: "blog/huel-black-edition-lead-content.html" },
         { src: "cr25", rank: 23, brand: "Naked Nutrition", name: "Naked Nutrition Vegan Mass Gainer", flavor: "Vanilla", pct: 1572, limit: "0 (don't use)", tier: "avoid", base: "plant", article: "blog/naked-nutrition-vegan-mass-gainer-lead.html" },
@@ -675,7 +679,7 @@ text-decoration: underline;
                 avoid: `🚫 Consumer Reports advises against using it.`,
                 clp: `It's on Clean Label Project's Clean Sixteen list.`
             }[tiers[0]];
-            summary.innerHTML = `We found a published result for ${p.name}${p.flavor ? ", " + p.flavor : ""}. ${verdict}`;
+            summary.innerHTML = `We found a published result for ${p.name}${p.flavor ? ", " + p.flavor : ""}. ${verdict}${p.discontinued ? " <strong>That version has been discontinued, so this result doesn't cover the one sold now.</strong>" : ""}`;
         }
 
         document.getElementById('brand-result').innerHTML = products.map(productCard).join('<hr style="border: none; border-top: 1px solid #e0e0e0; margin: 35px 0;">');
@@ -753,7 +757,7 @@ text-decoration: underline;
 
     function generateRecommendations(currentBrand) {
         // Products CR cleared for daily use, plus Clean Sixteen products we link to
-        let picks = proteinProducts.filter(p => p.src === "clp" ? p.amazon : p.tier === "daily");
+        let picks = proteinProducts.filter(p => !p.discontinued && (p.src === "clp" ? p.amazon : p.tier === "daily"));
 
         if (quizData.proteinSource === 'plant') {
             picks = picks.filter(p => p.base === 'plant');
@@ -834,6 +838,9 @@ text-decoration: underline;
             const p = products[0];
             const tier = tierOf(p);
             steps.push(`<strong>Check that yours is ${p.name}${p.flavor ? " in " + p.flavor : ""}.</strong> If it's a different product or flavor from ${p.brand}, this result doesn't apply to it, and we may not have one for yours.`);
+            if (p.discontinued) {
+                steps.push(`<strong>Find out which version you have.</strong> Look up your lot number on <a href="https://www.livemomentous.com/pages/coa-page" target="_blank" rel="noopener">Momentous' lab report page</a>, or ask the company. The limit below is only for the older version.`);
+            }
             if (tier === 'daily') {
                 steps.push(p.limit === 'No limit'
                     ? `<strong>Consumer Reports set no serving limit for this product.</strong> The label serving is large, so check that it fits your calorie needs.`
