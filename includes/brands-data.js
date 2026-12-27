@@ -36,7 +36,7 @@
      CR "Limit to once a week"      → avoid,   High
      CR "Avoid"                     → avoid,   Very high
      CLP Clean Sixteen (not CR)     → safe,    Non-detect — listed flavor named in `name`
-     CLP Purity Award (no figure)   → safe,    —
+     CLP Purity Award (no figure)   → untested, —
      CLP tested, not on the 16, no published figure → untested, —
      No CR or CLP lead data         → untested, Not yet tested
    ========================================================================= */
@@ -92,7 +92,6 @@ window.CPL_BRANDS_META = {
     { name:'Ritual Essential Protein Pregnancy & Postpartum', type:'Plant', rating:'safe', lead:'Non-detect', price:null, cert:'Not CR-tested · CLP Clean Sixteen: non-detect (this product only)', url:'blog/heavy-metals-protein-shakes-brands-2025-report.html', kw:'ritual pregnancy postpartum prenatal' },
     { name:'Wellbeing Nutrition Whey Protein Isolate (Unflavored)', type:'Whey', rating:'safe', lead:'Non-detect', price:null, cert:'Not CR-tested · CLP Clean Sixteen: non-detect (Unflavored only)', url:'blog/heavy-metals-protein-shakes-brands-2025-report.html', kw:'wellbeing nutrition' },
     { name:'Wicked Protein Clear Whey Isolate (Cherry Limeade)', type:'Whey', rating:'safe', lead:'Non-detect', price:null, cert:'Not CR-tested · CLP Clean Sixteen: non-detect (Cherry Limeade only)', url:'blog/heavy-metals-protein-shakes-brands-2025-report.html', kw:'wicked clear whey' },
-    { name:'Levels Grass-Fed Whey', type:'Whey', rating:'safe', lead:'—', price:0.75, cert:'Not CR-tested · CLP Purity Award (no lead figure published)', url:'blog/levels-protein-powder-lead-testing-safety-2026.html', kw:'levels grass fed' },
 
     // ---- CAUTION — CR "Okay occasionally" ----
     { name:'Jocko Fuel Mölk Protein Shake (RTD, Chocolate)', type:'RTD', rating:'caution', lead:'Moderate', price:null, cert:'CR Oct 2025: 199% of CR\'s level of concern · Okay occasionally · class actions filed 2026', url:'blog/jocko-protein-lawsuit-lead-contamination-2026.html', kw:'jocko molk clean fuel' },
@@ -116,6 +115,7 @@ window.CPL_BRANDS_META = {
     { name:'Momentous 100% Plant Protein', type:'Plant', rating:'avoid', lead:'High', price:null, cert:'CR Oct 2025: 476% of CR\'s level of concern (Chocolate) · Limit to once a week · discontinued, per Momentous', url:'blog/lead-in-protein-powder-list.html', kw:'momentous plant vegan' },
 
     // ---- HAS PAGE, no CR or Clean Sixteen result ----
+    { name:'Levels Grass-Fed Whey', type:'Whey', rating:'untested', lead:'—', price:0.75, cert:'Not CR-tested · CLP Purity Award (certificate issued May 2026) · no lead figure published', url:'blog/levels-protein-powder-lead-testing-safety-2026.html', kw:'levels grass fed' },
     { name:'Premier Protein Shakes (RTD)', type:'RTD', rating:'untested', lead:'Not yet tested', price:null, cert:'Never tested by CR or CLP — powder results don\'t apply', url:'blog/premier-protein-lead-testing.html', kw:'premier protein shake costco' },
     { name:'Fairlife Core Power', type:'RTD', rating:'untested', lead:'Not yet tested', price:null, cert:'Not tested by CR or CLP', url:'blog/fairlife-protein-shakes-safety-lead-testing-2025.html', kw:'core power elite' },
     { name:'Ensure (other formulas)', type:'RTD', rating:'untested', lead:'Not yet tested', price:null, cert:'Only the Plant-Based shake was CR-tested', url:'blog/ensure-protein-shakes-safety-lead-testing-2025.html', kw:'ensure max protein medical' },

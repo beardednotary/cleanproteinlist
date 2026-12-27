@@ -6,6 +6,51 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-26 — Out-of-date statements, product mix-ups and two labels (batch 3 of 3)
+
+Fourteen articles, plus `brand-database.html`, `tools.html` and one homepage line. Same rules as
+batches 1 and 2. URLs and titles unchanged, except the Jocko title, which was false.
+
+**Lawsuits and recalls**
+- **Garden of Life suit is over:** DeHerrera v. Garden of Life (C.D. Cal., 5:25-cv-03118) dismissed
+  with prejudice May 26, 2026, judgment June 2. The one-year, Costco, Quest and recalls pages said
+  pending. No source for a "$1.8M settlement"; removed where found.
+- `protein-powder-recalls-2025`: openFDA rechecked. Added the ongoing Slate Cookies & Cream recall
+  and the ended New Spirit and Orgain ones. No recall found over heavy metals. Tracker gained the
+  Naked, OWYN and second Jocko (cadmium) suits.
+- `genepro-…`: 37 states, terminated July 29, 2026. Reasons for the recall were guesses; removed.
+- `jocko-…`: the lawsuit is about the **powder** (1.326 µg alleged, 2.65x Prop 65's 0.5 µg). CR tested
+  the **shake** (0.98 µg, 199% of its level of concern). Title, H1 and meta said "nearly 2x over".
+- `quest-…`: 580% is "of" the Prop 65 level and is the complaint's figure. CR's own is 161%.
+- `california-sb-1033-…`: did not become law (held May 14; session ended Nov 30, 2026). It covered every
+  product, with no lead limit, so the "Would require disclosure?" column was wrong. "Every batch"
+  is a representative sample of each lot; QR codes are in the baby-food law, not this bill. The
+  "500+ users" survey numbers were removed.
+
+**Product mix-ups**
+- `premier-…`, `fairlife-…`, `ensure-…`, `dymatize-…`: CR never tested Premier's shake, fairlife, regular
+  Ensure or ISO100. ISO100 has no Purity Award we can find; only Gourmet Vanilla is on the Clean Sixteen.
+- `consumer-reports-new-…-january-2026`: CR's PDFs list micrograms for every product, not two. The top-10
+  list mixed two CR rounds and a different lab; now listed by round.
+- `ebt-…`: SNAP goes by the panel. Nutrition Facts is generally eligible, Supplement Facts isn't.
+  USDA's pages block automated reading, so this rests on USDA text in search results plus Propel.
+- `best-cheap-…`: NOW Sports Labdoor certificate can't be found; row and source removed. CLP did test
+  three Six Star flavors and published no figure.
+- `brands-data.js`: Levels safe → untested (Purity Award, no figure). Mapping comment updated. Database
+  is now 25 safe, 13 caution, 4 avoid, 26 no published result.
+- `tools.html` brand checker groups now name the CR round and tier, and the flavor tested. Homepage
+  numbers strip: "Products had more lead than CR's level of concern".
+
+**Left alone:** every Momentous line except one table row and FAQ answer on the SB 1033 page; the rest is
+on branch `momentous-whey-discontinued`.
+
+**Not done, needs a pass:** `tools.html` calculators use old lead values (ON 0.15, should be 0.27; Dymatize
+0.1, should be 0.12) and "Failed brand" wording; `now-sports-…` and `myprotein-…` still lean on Labdoor
+certificates; `levels-…` page wording; the "$1.8M" line on the Ozempic/GLP-1 page; Huel suits aren't on the
+tracker; `cpl-data.json` README and Rule 7 still say CR doesn't publish micrograms.
+
+---
+
 ## 2026-12-26 (b) — Homepage hook replaced with a brand search; brand database completed
 
 - **Homepage hero** (owner picked the hook): "Has your protein powder been tested for lead?" with a
