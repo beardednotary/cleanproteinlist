@@ -151,7 +151,7 @@ def check_data(files):
         print("     READ THE CONTEXT BEFORE FIXING. A 'conflict' is legitimate when the")
         print("     figures belong to DIFFERENT PRODUCTS from the same brand:")
         print("        Garden of Life WHEY  = CLP Clean Sixteen (Vanilla), not CR-tested")
-        print("        Garden of Life PLANT = 2.82 ug      (564% over)")
+        print("        Garden of Life PLANT = 2.76 ug      (564% of CR level)")
         print("     Those are two products. Do NOT merge them. That is the #1 rule.")
         print("     A real conflict is the SAME product with two different numbers.")
     return conflicts

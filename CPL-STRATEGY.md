@@ -6,6 +6,46 @@ future runs need to see what was already tried, rejected, or fixed.
 
 ---
 
+## 2026-12-27 — Unsourced medical claims and prices that disagreed (batch 6)
+
+Twenty-eight articles, plus `brands-data.js` and `brand-database.html`. No titles or URLs changed. One FAQ
+heading changed ("Is MuscleTech worth $5 to $6 per serving?") because it had the old price in it.
+
+**Medical claims**
+- `boost-…`: "Doubled Risk", "faster progression to kidney failure", the cinnamon tip, "prescribed by doctors" and the
+  notes telling clinicians what to document are gone. No American Diabetes Association page called "Lead Exposure and
+  Diabetes Complications" was found; removed. Lead and diabetes now rests on NIDDK, ATSDR, NIOSH and Tsaih 2004 (448 men,
+  only about 6% with diabetes, so call it a clue, not proof).
+- `best-protein-ozempic-glp1-…`: "1.0-1.2g/kg goal weight" and "25-40% from muscle" replaced with the 2025 joint GLP-1
+  advisory (1.2-1.6 g/kg proposed during active weight loss; or 80-120 g a day; STEP 1: 38% of loss was lean mass).
+  Removed "60-70% slower", the stomach acid claim, "pre-digested is easier" and "$900-1500 a month".
+- `lead-in-protein-powder-list`: symptom list now follows ATSDR and says many people have none.
+- `safe-protein-powder-pregnancy-…`: 60-70/70-80/80-100 g replaced with 46 g (first trimester) and 71 g (second and
+  third). No source for a twins figure; removed.
+- Creatine: "completely safe" is out. ISSN 2017, Antonio 2021, Smith-Ryan 2021 and Lak 2025 are linked. The 2009 DHT
+  study had 16 finishers, not 20.
+
+**Prices: use these figures everywhere** (checked December 2026)
+
+| Product | Price a serving | Where it came from |
+|---|---|---|
+| OWYN Pro Elite | $2.33 | Target, $27.99 for 12 (read live) |
+| Dymatize Super Mass Gainer | $6-7.50 | Vitamin Shoppe, $59.99 for 8 (read live); 12 lb $96.99 for 16 (search result) |
+| RYSE Loaded Protein | $1.85-2.05 | Target $49.99 and Vitamin Shoppe $54.99 for 27 (read live) |
+| BSN Syntha-6 5 lb | $1.50 | $1.33 Walmart to $1.61 iHerb (search results) |
+| MuscleTech 100% Mass Gainer | $5-6 | $35.92 to $42.99 for 7 (search results) |
+| Transparent Labs Mass Gainer | $5.33 | Vitamin Shoppe, $79.99 for 15 (search result) |
+| ON Serious Mass | $5.60-7.50 | Walmart $89.99, Vitamin Shoppe $119.99 for 16 (search results) |
+| MuscleMeds Carnivor Mass | about $4 | $50.78 to $59.99 for 14 (search results) |
+
+A mass gainer serving is 6 or so scoops. The old $0.85 to $3 figures look like a price per scoop or a guess.
+
+**Needs a pass:** ON Gold Standard is $0.75 on about 33 pages but $1.55 to $1.69 at GNC and Vitamin Shoppe. Body Fortress
+($0.67, 26 pages) and ISO100 ($1.09 to $1.50) weren't rechecked. "Best value" lines depend on all three. The
+"Health Cost Avoidance" list on the OWYN page has no source.
+
+---
+
 ## 2026-12-26 — Out-of-date statements, product mix-ups and two labels (batch 3 of 3)
 
 Fourteen articles, plus `brand-database.html`, `tools.html` and one homepage line. Same rules as
@@ -206,6 +246,88 @@ titles, H1s and section IDs are unchanged.
 **Not done, needs a pass:** `creapure-creatine-brands-complete-list` still says Muscle Feast isn't on
 the partner page and still has "110+"; "134+ brands" and "21 verified-safe" on other pages;
 `cpl-data.json` README/Rule 7 say CR doesn't publish micrograms (it does, in the PDF).
+
+---
+
+## 2026-12-26 — Wrong figures left on other pages (batch 4)
+
+What was still wrong after batches 1 to 3, plus the notes that caused some of it. Same rules as
+before. URLs and section IDs are unchanged. Three H1s and one title changed because they were false.
+
+- **Micrograms: CR publishes them for every product, in its results PDFs.** The README in
+  `cpl-data.json` and Rule 7 said it didn't, so people worked figures out from the percentage. All 28
+  products now have CR's own figure there. Garden of Life Sport is **2.76 µg**, not 2.82.
+- Six Garden of Life pages (`lead-free-…-ranked`, `heavy-metals-…-report`, `best-protein-ozempic-…`,
+  `owyn-vs-vega-…`, `naked-nutrition-…`, `muscletech-…-ranking-analysis`): CR's figures and serving
+  limits, products named by flavor. Removed the "$1.8M settlement" (no source; DeHerrera v. Garden of
+  Life was dismissed with prejudice May 26, 2026), "average lead by type", symptom timelines and a
+  fake CR review schema. "14 of 15 plant proteins" is 9 of 10.
+- `tools.html`: the calculators used 0.15 µg for ON Gold Standard (CR: 0.27) and 0.1 for Dymatize Super
+  Mass Gainer (0.12). "Failed brand" and "over the California Prop 65" wording removed.
+- `now-sports-…`: the Labdoor certificate **is** public, hosted by Forbes Health (lot 336100, late
+  2024). One lot, judged against USP's 5 µg a day. Page no longer says "Verified Safe" or "no
+  measurable lead at all". `legion-…`: tested Aug-Sep 2025, released March 6, 2026; the page had the
+  release date as the test date.
+- `creapure-…-complete-list`: "110+ verified" had no source. The page has 118 brands and **37 are on
+  Creapure's partner page** (all 118 checked December 26; it lists 217 products). Each card now says which. Muscle
+  Feast is on it. Optimum Nutrition, NOW Sports, Jarrow, BodyTech and Maximuscle aren't.
+- `levels-…`: a Purity Award with no published figure isn't a lead result. "Cleared" is now "no
+  published lead result". CLP's certificate for Levels is linked.
+- `muscletech-mass-gainer-safety`: the label is 1,330 calories and 44 g of protein as powder (1,500 and
+  60 g with skim milk), not 1,400 and 80 g. ON Serious Mass had 0.61 µg of lead as well as the arsenic
+  result. Naked's vegan gainer costs about $5 to $6 a serving, not $2.50.
+- "134+ brands" and "21 verified-safe brands" removed from every page, including the homepage card.
+  The sourced count is **25 products with a low published result**: 11 in CR's daily tier plus 16 on
+  the Clean Sixteen, less 2 on both.
+
+**Not done here:** the old methodology box, "verified safe" wording and Naked's $2.50 price on other
+pages. Fixed in batch 5, below.
+
+---
+
+## 2026-12-27 — "Verified safe" wording and test counts (batch 5)
+
+42 pages. Same rules as before: say what was tested, in which flavor, and what the result was. URLs
+and section IDs are unchanged. One title changed because it was false (Isopure, "Clean Label
+Certified").
+
+- **Methodology box:** "130+ proteins tested, Clean 16 certification" was on 6 pages, not the "about
+  20" batch 4 noted. Clean Label Project (CLP) tested 160 powders for its January 2025 report, and the
+  Clean Sixteen is a list, not a certification. CLP's web list of tested products says 165.
+- **CLP's own list of tested products** (cleanlabelproject.org) shows products that did *not* make the
+  Clean Sixteen: Six Star 100% Whey (3 flavors), Ghost Vegan (2), Muscle Milk Genuine powder (2),
+  Isopure (4 more), MuscleTech Nitro-Tech (1). It gives no figures for them. Pages said some of these
+  were never tested. No entry for Boost, BSN, Thorne, Myprotein, Naked or Equate.
+- **Isopure:** no Purity Award found. Zero Carb Unflavored is on the Clean Sixteen; nothing else is.
+- **Dymatize:** four pages gave CR's Super Mass Gainer result to a lean "hydrolyzed isolate". That's
+  ISO100, which CR hasn't tested. Super Mass Gainer is 52 g and 1,280 calories. No ISO100 Amazon link
+  exists on the site; `amzn.to/3Wl18B2` goes to the Super Mass Gainer.
+- **Six Star:** the page had Equate's result as 42% and "#1 safest chocolate". It's 55%. 42% is Clean
+  Simple Eats. "Budget brands have more lead" had no source and doesn't match the results.
+- **Pregnancy, teen and weight-loss pages:** no product is called safe for pregnancy or teens. Health
+  claims now cite CDC, ATSDR or FDA, or were removed ("teens absorb 4-5x more", "20-30%", a CDC quote
+  CDC didn't write, Prop 65 annual-limit math). CR's level is for adults.
+- **Boost:** the "low-carb" recipe used MuscleTech Mass Gainer, which is mostly carbohydrate. It now
+  uses ON Gold Standard.
+- **Main ranking list:** "over California's safe limit" is now "of CR's level of concern"; "all 5
+  January additions passed" is 4 of 5 (Ritual 107%); "9 of 11 plant" is 9 of 10 (October).
+- **Costco guide:** ON and Body Fortress don't hold a Purity Award that we can show. They're on the
+  Clean Sixteen (Vanilla Ice Cream; Vanilla). Levels does hold one.
+- **Creatine guides:** "verified safe" is now the certification itself (NSF Certified for Sport or
+  Informed Choice). NSF doesn't publish a lead figure.
+- **Naked Vegan Mass Gainer** is about $5 to $6 a serving on every page (8 lb tub, 11 servings, $56 to
+  $70 at nakednutrition.com and Walmart).
+- **"MG" headers:** the CSS uppercases `th`, which turned µg into MG on six pages. The unit is wrapped
+  in `text-transform: none`. Three rank badges had the same problem (Ascent, RYSE). Do that for any new
+  µg header or badge.
+- **Phone tables:** wide tables on five of the edited pages (Boost, Ghost, Isopure, ON Gold Standard,
+  Transparent Labs) now scroll inside `overflow-x: auto` instead of widening the page.
+- **Unsourced quotes removed:** Six Star "packaging" quotes, CR's supposed selection rules and a "we
+  contacted customer support" line on the Ghost page.
+- One teen-page Amazon link (`amzn.to/4fR6tLm`) went to a promo page with someone else's tag. Replaced.
+
+**Left alone:** the weight-loss page's title and H1 ("Tested Safe") and Truvani's title ("Is It
+Verified Safe?"); the survey report, which quotes its own question; the comment in `protein-poll.js`.
 
 ---
 
